@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skynovex + Siva</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;margin:0;color:white;background:linear-gradient(160deg,#050816,#101a3a 55%,#062b22);min-height:100vh;text-align:center;padding:24px 14px 110px}
+h1{font-size:42px;margin:10px;background:linear-gradient(90deg,#3ecf8e,#38bdf8,#a78bfa);-webkit-background-clip:text;color:transparent}
+input,textarea{display:block;width:92%;max-width:340px;margin:12px auto;padding:15px;border-radius:16px;border:1px solid #ffffff33;background:#ffffff14;color:white;font-size:16px}
+input::placeholder,textarea::placeholder{color:#cbd5e1}
+button{padding:13px 20px;margin:6px;border:none;border-radius:999px;background:linear-gradient(90deg,#3ecf8e,#38bdf8);color:#04111f;font-size:16px;font-weight:bold}
+.glass{background:#ffffff12;border:1px solid #ffffff26;max-width:370px;margin:16px auto;padding:20px;border-radius:24px;text-align:left}
+small{color:#3ecf8e;font-weight:bold}
+.avatar{font-size:28px;background:#ffffff14}
+.bottom{position:fixed;left:12px;right:12px;bottom:12px;background:#0b1020e8;border:1px solid #ffffff2a;border-radius:24px;display:flex;justify-content:space-around;padding:10px}
+.bottom button{background:none;color:white;font-size:13px;padding:6px}
+.comment{background:#0006;padding:10px;border-radius:12px;margin:8px 0;font-size:14px}
+.coins{font-size:44px;font-weight:bold;color:#facc15}
+.page{display:none}video{width:100%;border-radius:18px}
+.sivaOrb{width:130px;height:130px;margin:20px auto;border-radius:50%;background:radial-gradient(circle,#38bdf8,#3ecf8e,#101a3a);display:flex;align-items:center;justify-content:center;font-size:54px;box-shadow:0 0 45px #38bdf8}
+</style>
+</head>
+<body>
+<div id="auth">
+<h1>Skynovex</h1><p>Powered by SIVA 🎙️</p>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="signUp()">Sign Up</button><button onclick="logIn()">Log In</button>
+<p id="msg"></p></div>
+
+<div id="app" style="display:none">
+<h1>Skynovex</h1><p id="welcome"></p><p>🪙 <b id="coinTop">0</b> coins</p>
+<button onclick="showPage('Siva')">🎙️ Talk to SIVA</button>
+
+<div id="pageHome" class="page">
+<textarea id="postText" placeholder="What is happening, Founder? +10 coins"></textarea>
+<button onclick="makePost()">Post +10 🪙</button><p id="postMsg"></p><div id="feed"></div>
+</div>
+
+<div id="pageSiva" class="page">
+<div class="sivaOrb">🎙️</div><h2>SIVA</h2>
+<p id="sivaReply">Hello Founder, I am Siva. Talk to me.</p>
+<button onclick="listenSiva()">🎤 Speak to Siva</button>
+<input id="sivaInput" placeholder="Or type: Siva open soccer">
+<button onclick="commandSiva(sivaInput.value)">Send to Siva</button>
+<p><small>Try: open soccer, open wallet, my coins, post I am happy, hello</small></p>
+</div>
+
+<div id="pageVideos" class="page"><div class="glass"><h2>🎬 SkyReels</h2>
+<video controls src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video></div></div>
+
+<div id="pageSoccer" class="page"><div class="glass"><h2>⚽ SkyScores</h2>
+<p>Arsenal vs Chelsea</p><input id="prediction" placeholder="Predict e.g. 2-1">
+<button onclick="predict()">Predict</button><p id="soccerMsg"></p></div></div>
+
+<div id="pageWallet" class="page"><div class="glass" style="text-align:center"><h2>👛 SkyWallet</h2>
+<div class="coins">🪙 <span id="coinWallet">0</span></div>
+<button onclick="earn(5,'Daily bonus')">🎁 Daily Bonus +5</button></div></div>
+
+<div id="pageProfile" class="page"><div class="glass" style="text-align:center"><h2 id="profileName">Profile</h2>
+<input id="username" placeholder="Username, e.g. Kefas"><p>Pick profile picture:</p>
+<button class="avatar" onclick="pickAvatar('🦁')">🦁</button><button class="avatar" onclick="pickAvatar('👑')">👑</button>
+<button class="avatar" onclick="pickAvatar('🚀')">🚀</button><button class="avatar" onclick="pickAvatar('🔥')">🔥</button>
+<button class="avatar" onclick="pickAvatar('😎')">😎</button><br>
+<button onclick="saveUsername()">Save Profile</button><br><button onclick="logOut()">Log Out</button></div></div>
+
+<div class="bottom">
+<button onclick="showPage('Home')">🏠<br>Home</button>
+<button onclick="showPage('Videos')">🎬<br>Videos</button>
+<button onclick="showPage('Siva')">🎙️<br>Siva</button>
+<button onclick="showPage('Wallet')">👛<br>Wallet</button>
+<button onclick="showPage('Profile')">😎<br>Profile</button>
+</div></div>
+
+<script>
+const supabaseClient=supabase.createClient('https://ajxthstsfxwookimnjrm.supabase.co','sb_publishable_ZEpVIZQ5s6pnH0iCr4s1Aw_rSbTzR7v')
+let myEmail='',myName='',myAvatar='😎',coins=0
+const pages=['Home','Siva','Videos','Soccer','Wallet','Profile']
+function showPage(p){pages.forEach(x=>document.getElementById('page'+x).style.display=x===p?'block':'none');window.scrollTo(0,0)}
+function updateCoins(){coinTop.textContent=coins;coinWallet.textContent=coins;localStorage.setItem('sky_coins_'+myEmail,coins)}
+function earn(n,why){coins+=n;updateCoins();postMsg.textContent='+'+n+' coins: '+why}
+function speak(text){sivaReply.textContent=text;const u=new SpeechSynthesisUtterance(text);u.rate=1;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function listenSiva(){
+const Rec=window.SpeechRecognition||window.webkitSpeechRecognition
+if(!Rec){speak('Voice is not working on this browser. Type to me instead, Founder.');return}
+const r=new Rec();r.lang='en-US';sivaReply.textContent='Listening... speak now 🎤'
+r.onresult=e=>commandSiva(e.results[0][0].transcript)
+r.onerror=()=>speak('I did not hear you. Try again.')
+r.start()
+}
+async function commandSiva(raw){
+const q=(raw||'').toLowerCase().trim();if(!q)return
+sivaInput.value=''
+if(q.includes('soccer')||q.includes('football')){showPage('Soccer');speak('Opening SkyScores for you, Founder.')}
+else if(q.includes('wallet')||q.includes('coin')||q.includes('balance')){showPage('Wallet');speak('You have '+coins+' coins in your SkyWallet.')}
+else if(q.includes('video')||q.includes('reel')){showPage('Videos');speak('Opening SkyReels. Enjoy.')}
+else if(q.includes('home')||q.includes('feed')){showPage('Home');speak('Opening your SkyFeed.')}
+else if(q.includes('profile')){showPage('Profile');speak('Opening your profile.')}
+else if(q.startsWith('post ')){postText.value=raw.slice(raw.toLowerCase().indexOf('post ')+5);showPage('Home');await makePost();speak('Done Founder, I posted it for you.')}
+else if(q.includes('hello')||q.includes('hi')){speak('Hello Founder Kefas. I am Siva, I control Skynovex for you. What should I do?')}
+else if(q.includes('who are you')){speak('I am Siva, the brain of Skynovex. Speak to me and I will do it.')}
+else if(q.includes('joke')){speak('Why did the phone go to school? To improve its contacts.')}
+else{speak('I heard you say: '+raw+'. I am learning that power soon, Founder.')}
+}
+async function signUp(){const{error}=await supabaseClient.auth.signUp({email:email.value,password:password.value});msg.textContent=error?error.message:'Sign up done! Check email.'}
+async function logIn(){const{data,error}=await supabaseClient.auth.signInWithPassword({email:email.value,password:password.value});if(error){msg.textContent=error.message;return}
+myEmail=data.user.email;myName=localStorage.getItem('skynovex_name_'+myEmail)||'';myAvatar=localStorage.getItem('skynovex_avatar_'+myEmail)||'😎';coins=Number(localStorage.getItem('sky_coins_'+myEmail)||0);username.value=myName
+auth.style.display='none';app.style.display='block';showPage('Home');updateCoins();refreshName();loadPosts()}
+function refreshName(){welcome.textContent=myName?'Logged in as '+myAvatar+' @'+myName:'Logged in as '+myEmail;profileName.textContent=myAvatar+' @'+(myName||'Founder')}
+function pickAvatar(a){myAvatar=a;refreshName()}
+function saveUsername(){myName=username.value.trim().replace(/\s+/g,'');if
