@@ -3,6 +3,11 @@
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Arial,sans-serif;background:#0b0f1a;color:#fff;position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
 header{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26304a;flex:none}
 .logo{font-size:21px;font-weight:800}.logo span{color:#8b5cf6}button,select{background:#182238;color:#fff;border:1px solid #33415f;border-radius:20px;padding:8px 12px}
+#auth{position:fixed;inset:0;background:radial-gradient(circle at 50% 15%,#312e81,#0b0f1a 55%);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.authCard{width:min(420px,100%);background:#111a2d;border:1px solid #2b3652;border-radius:26px;padding:24px;text-align:center}
+.authLogo{width:82px;height:82px;margin:auto;border-radius:25px;background:linear-gradient(135deg,#7c3aed,#2563eb 55%,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:47px;font-weight:900}
+.authBtn{width:100%;padding:14px;margin:7px 0;font-size:16px;font-weight:700}.apple{background:#fff;color:#000;border:0}.primary{background:#7c3aed;border:0}
+.authInput{width:100%;padding:14px;margin:7px 0;border-radius:16px;border:1px solid #33415f;background:#0d1424;color:#fff;font-size:16px}
 #side{position:fixed;left:-100%;top:0;width:min(390px,95vw);height:100%;background:#0d1424;z-index:30;transition:.3s;overflow-y:auto}
 #side.open{left:0}.cover{height:95px;background:linear-gradient(135deg,#4c1d95,#1d4ed8,#0e7490)}
 .profile{text-align:center;margin-top:-42px;padding:0 14px}
@@ -32,13 +37,29 @@ small{display:block;text-align:center;color:#aab;padding:3px}
 .actions{display:flex;gap:8px}.actions button{flex:1}
 .short{height:76dvh;margin:14px;border-radius:24px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;font-size:26px;font-weight:800}
 .chatRow{display:flex;gap:12px;align-items:center;background:#151f35;margin:12px 14px;padding:14px;border-radius:17px;width:calc(100% - 28px);text-align:left}
+.stats{display:flex;justify-content:space-around;text-align:center;margin:16px 0}.stats b{font-size:19px}
 </style></head><body>
+<div id="auth"><div class="authCard"><div class="authLogo">S</div><h1>SkyNovex</h1><p class="sub">Create your account or log in</p>
+<div id="authMain">
+<button class="authBtn primary" onclick="showAuth('email')">Continue with Email</button>
+<button class="authBtn" onclick="showAuth('phone')">Continue with Phone Number</button>
+<button class="authBtn apple" onclick="appleLogin()"> Continue with Apple / iCloud</button>
+<button class="authBtn" onclick="guestLogin()">Continue as Guest</button></div>
+<div id="authForm" style="display:none">
+<input class="authInput" id="authName" placeholder="Your name">
+<input class="authInput" id="authValue" placeholder="">
+<input class="authInput" id="authPass" type="password" placeholder="Password">
+<button class="authBtn primary" onclick="finishLogin()">Continue</button>
+<button class="authBtn" onclick="backAuth()">Back</button>
+<p class="sub" id="authNote"></p></div>
+<p class="sub">By continuing, you agree to SkyNovex rules.</p></div></div>
+
 <div id="side"><div class="cover"></div>
-<div class="profile"><div class="slogo">S</div><h2 style="margin:8px 0 2px">SkyNovex</h2><div class="sub">One app • Social • Media • AI</div>
-<p><button onclick="closeSide()">Close</button> <button onclick="location.reload()">New Chat</button></p></div>
+<div class="profile"><div class="slogo">S</div><h2 style="margin:8px 0 2px" id="sideName">SkyNovex</h2><div class="sub" id="sideSub">One app • Social • Media • AI</div>
+<p><button onclick="closeSide()">Close</button> <button onclick="openFeature('SkyProfile')">Profile</button> <button onclick="logout()">Log Out</button></p></div>
 <div class="searchBox"><span>⌕</span><input id="mainSearch" placeholder="Search features, people, anything"><button class="send" onclick="doSearch()">Search</button></div>
 <div id="searchResults"></div><div id="features"></div><h3>Recent</h3><div id="hist"></div>
-<div class="card"><b>SkyNovex v1.22</b><br>Home layout fixed to fit the phone screen.</div></div>
+<div class="card"><b>SkyNovex v1.23</b><br>Email, phone, Apple/iCloud login and saved posts.</div></div>
 <div id="page"><div class="pageHead"><button onclick="closePage()">← Back</button><b id="pageTitle"></b><span></span></div><div id="pageBody"></div></div>
 <header><button onclick="openSide()">☰</button><div class="logo">Sky<span>Novex</span></div><button onclick="openSide()">⌕</button></header>
 <div id="chat"><div class="hero" id="hero"><div class="orb"></div><h1>I'm Siva</h1><div class="sub">SkyNovex • One app, many features</div>
@@ -48,12 +69,30 @@ small{display:block;text-align:center;color:#aab;padding:3px}
 <select id="toLang"><option value="">Translate Off</option><option value="en">To English</option><option value="ha">To Hausa</option><option value="yo">To Yoruba</option><option value="ig">To Igbo</option><option value="fr">To French</option><option value="ar">To Arabic</option></select></div>
 <div class="box"><button type="button" class="icon" id="micBtn" onclick="mic()">🎤</button><input id="inp" placeholder="Message Siva..."><button class="icon send">➤</button></div>
 <small id="live">Tap microphone and allow permission</small></form>
-<nav><button onclick="openFeature('SkyFeed')">Feed</button><button onclick="openFeature('SkyShorts')">Shorts</button><button onclick="closePage()">Siva</button><button onclick="openFeature('SkyChat')">Chat</button><button onclick="openSide()">Dashboard</button></nav>
+<nav><button onclick="openFeature('SkyFeed')">Feed</button><button onclick="openFeature('SkyShorts')">Shorts</button><button onclick="closePage()">Siva</button><button onclick="openFeature('SkyChat')">Chat</button><button onclick="openFeature('SkyProfile')">Profile</button></nav>
 <script>
 var chat=document.getElementById('chat'),inp=document.getElementById('inp'),side=document.getElementById('side'),page=document.getElementById('page');
 var featuresEl=document.getElementById('features'),histEl=document.getElementById('hist'),resultsEl=document.getElementById('searchResults');
 var pageTitleEl=document.getElementById('pageTitle'),pageBodyEl=document.getElementById('pageBody'),liveEl=document.getElementById('live');
+var authType='',user=JSON.parse(localStorage.getItem('skyUser')||'null');
 function openSide(){side.classList.add('open')} function closeSide(){side.classList.remove('open')} function closePage(){page.style.display='none'}
+function showAuth(t){authType=t;document.getElementById('authMain').style.display='none';document.getElementById('authForm').style.display='block';
+document.getElementById('authValue').placeholder=t=='email'?'Email address':'Phone number, e.g. +234...';
+document.getElementById('authNote').textContent=t=='email'?'Use your real email.':'Use your real phone number with country code.'}
+function backAuth(){document.getElementById('authMain').style.display='block';document.getElementById('authForm').style.display='none'}
+function saveUser(name,contact,type){user={name:name||'SkyNovex User',contact:contact,type:type,bio:'Welcome to my SkyNovex profile.'};
+localStorage.setItem('skyUser',JSON.stringify(user));enterApp()}
+function finishLogin(){var name=document.getElementById('authName').value.trim(),v=document.getElementById('authValue').value.trim(),p=document.getElementById('authPass').value;
+if(!name||!v||p.length<4){alert('Enter your name, '+(authType=='email'?'email':'phone number')+', and a password of at least 4 characters.');return}
+if(authType=='email'&&v.indexOf('@')<1){alert('Enter a correct email address.');return}
+saveUser(name,v,authType)}
+function appleLogin(){var name=prompt('Apple / iCloud account name');if(!name)return;var mail=prompt('iCloud email');if(!mail)return;saveUser(name,mail,'apple')}
+function guestLogin(){saveUser('Guest User','Guest','guest')}
+function logout(){localStorage.removeItem('skyUser');location.reload()}
+function enterApp(){document.getElementById('auth').style.display='none';
+document.getElementById('sideName').textContent=user.name;
+document.getElementById('sideSub').textContent=user.contact+' • '+user.type}
+if(user)enterApp();
 var groups={'Social':['SkyFeed','SkyChat','SkyProfile','SkyFriends','SkyGroups','SkyPages','SkyStory','SkyPost','SkyLive','SkyCall','SkyFamily','SkyLove','SkyDate','SkyEvents','SkyBirthday','SkyWedding'],
 'Entertainment':['SkyEntertainment','SkyStream','SkyShorts','SkyReels','SkyVideo','SkyPhoto','SkyMusic','SkyMovies','SkyCinema','SkyConcert','SkyRadio','SkyTV','SkyDance','SkyComedy','SkyCamera','SkyEditor','SkyDesign','SkyArt','SkyCreator','SkyStars'],
 'Money':['SkyMarket','SkyShop','SkyMoney','SkyBank','SkyPay','SkyWallet','SkyCoins','SkyCrypto','SkyTrade','SkyInvest','SkyLoan','SkyBusiness','SkyAds','SkyJobs','SkyDelivery','SkyInsurance'],
@@ -77,12 +116,18 @@ p.forEach(function(x){html+='<button class="person" onclick="closeSide();ask(\'O
 html+='<button class="person" onclick="closeSide();ask(document.getElementById(\'mainSearch\').value)"><div class="mini">✦</div><div><b>Ask Siva</b><br><span class="sub">'+q+'</span></div></button>';
 resultsEl.innerHTML=html}
 document.getElementById('mainSearch').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});
-var posts=[['SkyNovex','Official','SkyNovex is growing. One big app for Africa and the world.','SkyNovex','#4c1d95,#1d4ed8',128],['Siva AI','Official','Welcome to SkyFeed. Post your ideas and build with us.','Siva AI','#db2777,#f97316',96],['Sky Gospel','Gospel','Daily devotion, worship and sermons are now inside SkyNovex.','SkyGospel','#059669,#0ea5e9',74]];
+var defaultPosts=[['SkyNovex','Official','SkyNovex is growing. One big app for Africa and the world.','SkyNovex','#4c1d95,#1d4ed8',128],['Siva AI','Official','Welcome to SkyFeed. Post your ideas and build with us.','Siva AI','#db2777,#f97316',96],['Sky Gospel','Gospel','Daily devotion, worship and sermons are now inside SkyNovex.','SkyGospel','#059669,#0ea5e9',74]];
+var posts=JSON.parse(localStorage.getItem('skyPosts')||'null')||defaultPosts;
+function savePosts(){localStorage.setItem('skyPosts',JSON.stringify(posts))}
 function renderFeed(){pageBodyEl.innerHTML='<div class="post"><b>Create post</b><div class="box" style="margin-top:10px"><input id="postText" placeholder="What is on your mind?"><button class="send" onclick="createPost()">Post</button></div></div>'+posts.map(function(p,i){return '<div class="post"><div class="postHead"><div class="mini">'+p[0].charAt(0)+'</div><div><b>'+p[0]+'</b><br><span class="sub">'+p[1]+'</span></div></div><p>'+p[2]+'</p><div class="postImg" style="background:linear-gradient(135deg,'+p[4]+')">'+p[3]+'</div><div class="actions"><button onclick="likePost('+i+',this)">Like • '+p[5]+'</button><button onclick="closePage();ask(\'Comment on '+p[0]+' post\')">Comment</button><button onclick="alert(\'Shared to SkyNovex\')">Share</button></div></div>'}).join('')}
-function createPost(){var t=document.getElementById('postText').value.trim();if(!t)return;posts.unshift(['SkyNovex User','Just now',t,'SkyFeed','#7c3aed,#06b6d4',0]);renderFeed()}
-function likePost(i,b){posts[i][5]++;b.textContent='Liked • '+posts[i][5]}
+function createPost(){var t=document.getElementById('postText').value.trim();if(!t)return;posts.unshift([user?user.name:'SkyNovex User','Just now',t,'SkyFeed','#7c3aed,#06b6d4',0]);savePosts();renderFeed()}
+function likePost(i,b){posts[i][5]++;savePosts();b.textContent='Liked • '+posts[i][5]}
+function renderProfile(){var mine=posts.filter(function(p){return user&&p[0]==user.name});
+pageBodyEl.innerHTML='<div class="post" style="text-align:center"><div class="slogo">S</div><h2>'+(user?user.name:'Guest')+'</h2><div class="sub">'+(user?user.contact:'')+'</div><p>'+(user?user.bio:'')+'</p><div class="stats"><div><b>'+mine.length+'</b><br><span class="sub">Posts</span></div><div><b>0</b><br><span class="sub">Followers</span></div><div><b>0</b><br><span class="sub">Following</span></div></div><button onclick="editProfile()">Edit Profile</button> <button onclick="logout()">Log Out</button></div><h3>My Posts</h3>'+(mine.length?mine.map(function(p){return '<div class="post"><b>'+p[0]+'</b><p>'+p[2]+'</p><span class="sub">Likes: '+p[5]+'</span></div>'}).join(''):'<div class="card">No posts yet. Create your first post in SkyFeed.</div>')}
+function editProfile(){var name=prompt('Your name',user.name);if(!name)return;var bio=prompt('Your bio',user.bio);user.name=name;if(bio)user.bio=bio;localStorage.setItem('skyUser',JSON.stringify(user));enterApp();renderProfile()}
 function openFeature(a){closeSide();pageTitleEl.textContent=a;page.style.display='block';page.scrollTop=0;
 if(a=='SkyFeed')renderFeed();
+else if(a=='SkyProfile')renderProfile();
 else if(a=='SkyShorts'||a=='SkyReels'||a=='SkyStream'||a=='SkyEntertainment')pageBodyEl.innerHTML=[['SkyNovex Launch','Official','#4c1d95,#db2777'],['Siva AI Challenge','Ask Siva anything','#059669,#2563eb'],['Nigeria to the World','Sky Creator','#ea580c,#dc2626']].map(function(s){return '<div class="short" style="background:linear-gradient(160deg,'+s[2]+')"><div>'+s[0]+'</div><p style="font-size:16px">'+s[1]+'</p><div class="actions"><button onclick="this.textContent=\'Liked\'">Like</button><button onclick="closePage();ask(\'Comment on '+s[0]+'\')">Comment</button><button onclick="alert(\'Shared\')">Share</button></div></div>'}).join('');
 else if(a=='SkyChat')pageBodyEl.innerHTML=[['Siva AI','Your SkyNovex assistant'],['Sky Creator','New Shorts coming soon'],['SkyNovex','Official'],['Friends','Start a conversation']].map(function(c){return '<button class="chatRow" onclick="closePage();ask(\'Chat with '+c[0]+'\')"><div class="mini">'+c[0].charAt(0)+'</div><div><b>'+c[0]+'</b><br><span class="sub">'+c[1]+'</span></div></button>'}).join('');
 else pageBodyEl.innerHTML='<div class="post"><div class="postImg" style="background:linear-gradient(135deg,#4c1d95,#0891b2)">'+a+'</div><p>Welcome to '+a+', inside SkyNovex.</p><button onclick="closePage();ask(\'Help me use '+a+'\')">Ask Siva</button></div>'}
@@ -93,17 +138,4 @@ function mic(){var b=document.getElementById('micBtn'),R=window.SpeechRecognitio
 if(!R){liveEl.textContent='Microphone speech is not supported in this browser. Open SkyNovex in Chrome.';return}
 var r=new R();r.lang=document.getElementById('speakLang').value;r.interimResults=true;r.continuous=false;
 r.onstart=function(){b.style.background='#16a34a';liveEl.textContent='Listening... speak now'};
-r.onerror=function(e){b.style.background='#182238';liveEl.textContent='Microphone error: '+e.error+'. Allow microphone permission in Chrome.'};
-r.onend=function(){b.style.background='#182238'};
-r.onresult=function(e){var txt='';for(var i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;inp.value=txt;liveEl.textContent=txt;
-if(e.results[e.results.length-1].isFinal){ask(txt);inp.value=''}};
-try{r.start()}catch(e){liveEl.textContent='Microphone could not start. Try again.'}}
-async function brain(t){var low=t.toLowerCase(),toLang=document.getElementById('toLang');
-if(toLang.value){var from=document.getElementById('speakLang').value.split('-')[0];if(from!=toLang.value){try{var r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+from+'|'+toLang.value);var j=await r.json();return j.responseData.translatedText}catch(e){}}}
-if(low.indexOf('poem')>-1)return 'SkyNovex rises, bright and true,\nSiva is here to learn with you.';
-for(var k in know)if(low.indexOf(k)>-1)return know[k];
-if(low.indexOf('who')==0||low.indexOf('what')==0||low.indexOf('tell me about')==0||low.indexOf('explain')==0){try{var q=t.replace(/who is|what is|tell me about|explain|\?/gi,'').trim();var w=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q));var jj=await w.json();if(jj.extract)return jj.extract.split('. ').slice(0,3).join('. ')+'.\n\nSource: Wikipedia'}catch(e){}}
-try{var rr=await fetch('https://text.llm7.io/'+encodeURIComponent('You are Siva, SkyNovex AI. Answer clearly briefly: '+t));var x=await rr.text();if(x&&x.length>2)return x.slice(0,1200)}catch(e){}
-return 'My brain is resting, try again.'}
-async function ask(t){t=(t||'').trim();if(!t)return;var hero=document.getElementById('hero');if(hero)hero.remove();add(t,'me');var h=JSON.parse(localStorage.getItem('sivaHist')||'[]');h.unshift(t);localStorage.setItem('sivaHist',JSON.stringify(h.slice(0,8)));showHist();var w=add('Siva is thinking...','ai');w.textContent=await brain(t)}
-</script></body></html>
+r.onerror
