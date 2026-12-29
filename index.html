@@ -1,57 +1,70 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyNovex AI</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyNovex</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b0f1a;color:#fff;height:100dvh;display:flex;flex-direction:column}
-header{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
-.logo{font-size:20px;font-weight:700}.logo span{color:#8b5cf6}button,select{background:#1c2438;color:#fff;border:1px solid #444;border-radius:20px;padding:8px 12px}
-#side{position:fixed;left:-100%;top:0;width:min(380px,94vw);height:100%;background:#0f172a;z-index:10;transition:.3s;overflow-y:auto}
-#side.open{left:0}.cover{height:100px;background:linear-gradient(135deg,#7c3aed,#2563eb,#06b6d4)}
-.profile{text-align:center;margin-top:-42px;padding:0 14px}.avatar{width:84px;height:84px;margin:auto;border-radius:50%;border:4px solid #0f172a;background:radial-gradient(circle at 35% 35%,#fff,#a78bfa,#2563eb);display:flex;align-items:center;justify-content:center;font-size:36px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px}
-.app{background:#1a2236;border:0;border-radius:16px;padding:13px 2px;text-align:center;color:#fff}.app b{display:block;font-size:24px;margin-bottom:5px}.app span{font-size:11px}
-.card{background:#1a2236;margin:0 14px 10px;padding:13px;border-radius:15px;line-height:1.6;font-size:14px}h3{padding:0 14px}
+header{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26304a}
+.logo{font-size:21px;font-weight:800}.logo span{color:#8b5cf6}button,select{background:#182238;color:#fff;border:1px solid #33415f;border-radius:20px;padding:8px 12px}
+#side{position:fixed;left:-100%;top:0;width:min(390px,95vw);height:100%;background:#0d1424;z-index:10;transition:.3s;overflow-y:auto}
+#side.open{left:0}.cover{height:105px;background:linear-gradient(135deg,#4c1d95,#1d4ed8,#0e7490)}
+.profile{text-align:center;margin-top:-44px;padding:0 14px}.avatar{width:88px;height:88px;margin:auto;border-radius:50%;border:4px solid #0d1424;background:linear-gradient(135deg,#7c3aed,#2563eb);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800}
+.sub{color:#9aa7bd}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:14px}
+.feature{background:none;border:0;color:#fff;text-align:center;padding:0}.tile{width:58px;height:58px;margin:auto;border-radius:17px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;letter-spacing:.5px;box-shadow:0 8px 20px #0008}
+.feature span{display:block;font-size:11px;margin-top:7px;color:#dbe4f3}
+.card{background:#151f35;margin:0 14px 10px;padding:13px;border-radius:15px;line-height:1.6;font-size:14px}h3{padding:0 14px;margin:16px 0 2px;font-size:15px;color:#c4b5fd}
 #chat{flex:1;overflow-y:auto;padding:16px;max-width:800px;width:100%;margin:auto}
 .hero{text-align:center;padding:22px 10px}.orb{width:90px;height:90px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#a78bfa 35%,#2563eb 70%,#111);box-shadow:0 0 45px #6d28d9}
-.sub{color:#99a}.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
-.msg{max-width:85%;padding:12px 15px;border-radius:18px;margin:10px 0;line-height:1.5;white-space:pre-wrap}.me{background:#2563eb;margin-left:auto}.ai{background:#1a2236;margin-right:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.msg{max-width:85%;padding:12px 15px;border-radius:18px;margin:10px 0;line-height:1.5;white-space:pre-wrap}.me{background:#2563eb;margin-left:auto}.ai{background:#182238;margin-right:auto}
 form{padding:9px 12px 3px;max-width:800px;width:100%;margin:auto}.langs{display:flex;gap:8px;margin-bottom:8px}.langs select{flex:1;min-width:0}
-.box{display:flex;gap:8px;background:#151d2f;border:1px solid #2b3652;border-radius:28px;padding:6px}
+.box{display:flex;gap:8px;background:#121b2e;border:1px solid #2b3652;border-radius:28px;padding:6px}
 input{flex:1;background:none;border:0;outline:0;color:#fff;padding:10px;font-size:16px;min-width:0}
 .icon{width:44px;height:44px;border-radius:50%}.send{background:#7c3aed;border:0}
-nav{display:flex;justify-content:space-around;padding:8px;border-top:1px solid #333}nav button{background:none;border:0;color:#fff;font-size:12px}
+nav{display:flex;justify-content:space-around;padding:8px;border-top:1px solid #26304a}nav button{background:none;border:0;color:#cbd5e1;font-size:12px}
 small{display:block;text-align:center;color:#889;padding:4px}
 </style></head><body>
 <div id="side"><div class="cover"></div>
-<div class="profile"><div class="avatar">👑</div><h2 style="margin:7px 0 2px">Kefas Haruna</h2><div class="sub">Founder • SkyNovex • 100 Sky Apps</div>
-<p><button onclick="side.classList.remove('open')">✕ Close</button> <button onclick="location.reload()">＋ New Chat</button></p></div>
-<h3>☁️ All 100 Sky Apps</h3><div class="grid" id="apps"></div>
-<h3>🌍 Sources</h3><div class="card">● Fact Book<br>● Wikipedia<br>● LLM7 Brain<br>● Translator</div>
-<h3>🕘 Recent</h3><div id="hist"></div>
-<div class="card"><b>SkyNovex v1.15</b><br>100 Sky Apps by Founder Kefas Haruna</div></div>
-<header><button onclick="side.classList.add('open')">☰</button><div class="logo">Sky<span>Novex</span> AI</div><button onclick="location.reload()">＋</button></header>
-<div id="chat"><div class="hero" id="hero"><div class="orb"></div><h1>I'm Siva</h1><div class="sub">Founder Kefas Haruna • 100 Sky Apps inside ☰</div>
-<div class="chips"><button onclick="side.classList.add('open')">☁️ Open 100 Sky Apps</button><button onclick="ask('Who is Rema?')">Who is Rema?</button><button onclick="ask('Write a poem')">Poem</button></div></div></div>
+<div class="profile"><div class="avatar">K</div><h2 style="margin:7px 0 2px">Kefas Haruna</h2><div class="sub">Founder • SkyNovex • Nigeria</div>
+<p><button onclick="side.classList.remove('open')">Close</button> <button onclick="location.reload()">New Chat</button></p></div>
+<div id="features"></div>
+<h3>Information Sources</h3><div class="card">Fact Book • Wikipedia • LLM7 Brain • Translator</div>
+<h3>Recent</h3><div id="hist"></div>
+<div class="card"><b>SkyNovex v1.16</b><br>One big app, 100 features inside.<br>By Founder Kefas Haruna</div></div>
+<header><button onclick="side.classList.add('open')">☰</button><div class="logo">Sky<span>Novex</span></div><button onclick="location.reload()">＋</button></header>
+<div id="chat"><div class="hero" id="hero"><div class="orb"></div><h1>I'm Siva</h1><div class="sub">Founder Kefas Haruna • One app, 100 features</div>
+<div class="chips"><button onclick="side.classList.add('open')">Open Dashboard</button><button onclick="ask('Who is Rema?')">Who is Rema?</button><button onclick="ask('Write a poem')">Poem</button></div></div></div>
 <form onsubmit="event.preventDefault();ask(inp.value);inp.value=''">
-<div class="langs"><select id="speakLang"><option value="en-NG">🎤 English</option><option value="ha-NG">Hausa</option><option value="yo-NG">Yoruba</option><option value="ig-NG">Igbo</option><option value="fr-FR">French</option><option value="ar-SA">Arabic</option></select>
-<select id="toLang"><option value="">🌍 Translate Off</option><option value="en">To English</option><option value="ha">To Hausa</option><option value="yo">To Yoruba</option><option value="ig">To Igbo</option><option value="fr">To French</option><option value="ar">To Arabic</option></select></div>
-<div class="box"><button type="button" class="icon" id="micBtn" onclick="mic()">🎤</button><input id="inp" placeholder="Message or speak to Siva..."><button class="icon send">➤</button></div>
-<small id="live">☰ Dashboard = 100 Sky Apps</small></form>
-<nav><button onclick="location.reload()">🏠<br>Home</button><button onclick="openApp('SkyShorts')">🎬<br>Shorts</button><button onclick="mic()">🎤<br>Voice</button><button onclick="openApp('SkyChat')">💬<br>Chat</button><button onclick="side.classList.add('open')">☰<br>100 Apps</button></nav>
+<div class="langs"><select id="speakLang"><option value="en-NG">Speak English</option><option value="ha-NG">Hausa</option><option value="yo-NG">Yoruba</option><option value="ig-NG">Igbo</option><option value="fr-FR">French</option><option value="ar-SA">Arabic</option></select>
+<select id="toLang"><option value="">Translate Off</option><option value="en">To English</option><option value="ha">To Hausa</option><option value="yo">To Yoruba</option><option value="ig">To Igbo</option><option value="fr">To French</option><option value="ar">To Arabic</option></select></div>
+<div class="box"><button type="button" class="icon" id="micBtn" onclick="mic()">🎤</button><input id="inp" placeholder="Message Siva..."><button class="icon send">➤</button></div>
+<small id="live">Dashboard contains all Sky features</small></form>
+<nav><button onclick="location.reload()">Home</button><button onclick="openFeature('SkyShorts')">Shorts</button><button onclick="mic()">Voice</button><button onclick="openFeature('SkyChat')">Chat</button><button onclick="side.classList.add('open')">Dashboard</button></nav>
 <script>
-let chat=document.getElementById('chat'),inp=document.getElementById('inp'),side=document.getElementById('side'),speakOn=false;
-let skyApps=['SkyFeed','SkyShorts','SkyReels','SkyChat','SkyProfile','SkyMarket','SkyMusic','SkyNews','SkyVideo','SkyPhoto','SkyLive','SkyStory','SkyPost','SkyFriends','SkyGroups','SkyPages','SkyGames','SkySports','SkyMovies','SkyRadio','SkyTV','SkyBooks','SkySchool','SkyLearn','SkyJobs','SkyMoney','SkyBank','SkyPay','SkyShop','SkyFood','SkyTravel','SkyMaps','SkyWeather','SkyHealth','SkyFitness','SkyBeauty','SkyFashion','SkyCars','SkyHomes','SkyFarm','SkyKids','SkyLove','SkyDate','SkyCall','SkyVoice','SkyTranslate','SkySearch','SkyMail','SkyDrive','SkyCloud','SkyNotes','SkyCalendar','SkyClock','SkyCamera','SkyEditor','SkyDesign','SkyArt','SkyDance','SkyComedy','SkyChurch','SkyMosque','SkyBible','SkyQuran','SkyPrayer','SkyMotivation','SkyQuotes','SkyPoem','SkyStoryAI','SkyBusiness','SkyAds','SkyCreator','SkyStars','SkyCoins','SkyWallet','SkyCrypto','SkyTrade','SkyInvest','SkyLoan','SkyInsurance','SkyDelivery','SkyRide','SkyHotel','SkyFlight','SkyTicket','SkyEvents','SkyBirthday','SkyWedding','SkyFamily','SkyPets','SkyNature','SkySpace','SkyScience','SkyTech','SkyCode','SkyAI','SkyRobot','SkySecurity','SkyVPN','SkyBrowser','SkyDownloader','SkyConverter','SkyCalculator','SkyScanner','SkyNovex'];
-let icons=['🏠','🎬','🎞️','💬','👑','🛒','🎵','📰','📹','📷','🔴','⭕','✍️','👥','👨‍👩‍👧','📄','🎮','⚽','🍿','📻','📺','📚','🏫','🎓','💼','💰','🏦','💳','🛍️','🍔','✈️','🗺️','🌦️','❤️','🏋️','💄','👗','🚗','🏠','🌾','🧒','💕','💘','📞','🎤','🌍','🔍','✉️','💾','☁️','📝','📅','⏰','📸','🎨','🖌️','🖼️','💃','😂','⛪','🕌','📖','☪️','🙏','🔥','💬','✒️','🤖','📈','📣','⭐','🌟','🪙','👛','₿','📊','💹','🤝','🛡️','🚚','🚕','🏨','🛫','🎟️','🎉','🎂','💍','👨‍👩‍👧‍👦','🐶','🌳','🚀','🔬','💻','👨‍💻','🧠','🦾','🔐','🌐','🧭','⬇️','🔄','🧮','📠','👑'];
-apps.innerHTML=skyApps.map((a,i)=>`<button class="app" onclick="openApp('${a}')"><b>${icons[i]}</b><span>${a}</span></button>`).join('');
-function openApp(a){side.classList.remove('open');ask('Open '+a)}
+let chat=document.getElementById('chat'),inp=document.getElementById('inp'),side=document.getElementById('side');
+let groups={
+'Social':['SkyFeed','SkyChat','SkyProfile','SkyFriends','SkyGroups','SkyPages','SkyStory','SkyPost','SkyLive','SkyCall','SkyFamily','SkyLove','SkyDate','SkyEvents','SkyBirthday','SkyWedding'],
+'Media':['SkyShorts','SkyReels','SkyVideo','SkyPhoto','SkyMusic','SkyMovies','SkyRadio','SkyTV','SkyDance','SkyComedy','SkyCamera','SkyEditor','SkyDesign','SkyArt','SkyCreator','SkyStars'],
+'Money':['SkyMarket','SkyShop','SkyMoney','SkyBank','SkyPay','SkyWallet','SkyCoins','SkyCrypto','SkyTrade','SkyInvest','SkyLoan','SkyBusiness','SkyAds','SkyJobs','SkyDelivery','SkyInsurance'],
+'Life':['SkyFood','SkyTravel','SkyMaps','SkyWeather','SkyHealth','SkyFitness','SkyBeauty','SkyFashion','SkyCars','SkyHomes','SkyFarm','SkyKids','SkyPets','SkyNature','SkyHotel','SkyRide'],
+'Learn':['SkyNews','SkyBooks','SkySchool','SkyLearn','SkySports','SkyGames','SkyChurch','SkyMosque','SkyBible','SkyQuran','SkyPrayer','SkyMotivation','SkyQuotes','SkyPoem','SkyScience','SkySpace'],
+'Tools':['SkyAI','SkyTranslate','SkySearch','SkyMail','SkyDrive','SkyCloud','SkyNotes','SkyCalendar','SkyClock','SkyVoice','SkyTech','SkyCode','SkyRobot','SkySecurity','SkyVPN','SkyBrowser'],
+'More':['SkyFlight','SkyTicket','SkyDownloader','SkyConverter','SkyCalculator','SkyScanner','SkyStoryAI','SkyNovex']};
+let colors=[['#7c3aed','#2563eb'],['#db2777','#f97316'],['#059669','#0ea5e9'],['#dc2626','#9333ea'],['#0891b2','#2563eb'],['#65a30d','#059669'],['#ea580c','#dc2626'],['#4f46e5','#06b6d4']];
+let n=0,html='';
+for(let g in groups){html+='<h3>'+g+'</h3><div class="grid">';
+for(let a of groups[g]){let c=colors[n%colors.length];let init='S'+a[3];n++;
+html+=`<button class="feature" onclick="openFeature('${a}')"><div class="tile" style="background:linear-gradient(135deg,${c[0]},${c[1]})">${init}</div><span>${a}</span></button>`}
+html+='</div>'}
+features.innerHTML=html;
+function openFeature(a){side.classList.remove('open');ask('Open '+a)}
 let know={rema:'Rema is Divine Ikubor, Nigerian male singer.',davido:'Davido is David Adeleke, Nigerian male singer.',founder:'SkyNovex was founded by Kefas Haruna.',kefas:'Kefas Haruna is founder of SkyNovex.',siva:'I am Siva, SkyNovex AI by Founder Kefas Haruna.',nigeria:'Nigeria: capital Abuja, largest city Lagos.'};
 function showHist(){let h=JSON.parse(localStorage.getItem('sivaHist')||'[]');hist.innerHTML=h.map(x=>'<div class="card">'+x+'</div>').join('')||'<div class="card">No questions yet</div>'}showHist();
 function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-function mic(){let b=micBtn,R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('Use Chrome');let r=new R();r.lang=speakLang.value;r.interimResults=true;b.style.background='#16a34a';live.textContent='🟢 Listening...';
-r.onresult=e=>{let txt='';for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;inp.value=txt;live.textContent='✍️ '+txt;if(e.results[e.results.length-1].isFinal){b.style.background='#2563eb';live.textContent='🔵 Done';ask(txt);inp.value=''}};r.start()}
+function mic(){let b=micBtn,R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('Use Chrome');let r=new R();r.lang=speakLang.value;r.interimResults=true;b.style.background='#16a34a';live.textContent='Listening...';
+r.onresult=e=>{let txt='';for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;inp.value=txt;live.textContent=txt;if(e.results[e.results.length-1].isFinal){b.style.background='#2563eb';live.textContent='Done';ask(txt);inp.value=''}};r.start()}
 async function brain(t){let low=t.toLowerCase();
-if(low.startsWith('open sky'))return '☁️ '+t.replace('Open ','')+'\n\nWelcome Founder Kefas! This Sky app is now inside SkyNovex. Tell Siva what you want to do here, for example: post, watch, chat, buy, learn or create.';
-if(toLang.value){let from=speakLang.value.split('-')[0];if(from!=toLang.value){try{let r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+from+'|'+toLang.value);let j=await r.json();return '🌍 '+j.responseData.translatedText}catch(e){}}}
+if(low.startsWith('open sky'))return t.replace('Open ','')+'\n\nWelcome to this SkyNovex feature, Founder Kefas. Tell Siva what you want to do here.';
+if(toLang.value){let from=speakLang.value.split('-')[0];if(from!=toLang.value){try{let r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+from+'|'+toLang.value);let j=await r.json();return j.responseData.translatedText}catch(e){}}}
 if(low.includes('poem'))return 'SkyNovex rises, bright and true,\nSiva is here to learn with you.';
-if(low.includes('joke'))return 'Why did the phone go to school? To improve its smartness! 😂';
+if(low.includes('joke'))return 'Why did the phone go to school? To improve its smartness!';
 for(let k in know)if(low.includes(k))return know[k];
 if(low.startsWith('who')||low.startsWith('what')||low.startsWith('tell me about')||low.startsWith('explain')){
 try{let q=t.replace(/who is|what is|tell me about|explain|\?/gi,'').trim();let w=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q));let j=await w.json();if(j.extract)return j.extract.split('. ').slice(0,3).join('. ')+'.\n\nSource: Wikipedia'}catch(e){}}
