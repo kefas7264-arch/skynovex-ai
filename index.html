@@ -1,6 +1,6 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyNovex AI</title>
 <style>body{margin:0;font-family:Arial;background:#160a2e;color:#fff;text-align:center}h1{color:#c084fc}
-#chat{height:52vh;overflow:auto;padding:12px;text-align:left}.msg{background:#2e1065;padding:10px;margin:8px;border-radius:14px}
+#chat{height:52vh;overflow:auto;padding:12px;text-align:left}.msg{background:#2e1065;padding:10px;margin:8px;border-radius:14px;white-space:pre-wrap}
 .me{background:#7c3aed;text-align:right}.msg img{width:100%;border-radius:12px}.bar{display:flex;gap:6px;padding:10px}
 input{flex:1;padding:12px;border-radius:20px;border:0}button{background:#9333ea;color:#fff;border:0;padding:11px;border-radius:20px}</style></head>
 <body><h1>✨ SkyNovex AI</h1><p>Siva is listening 👂</p>
@@ -15,28 +15,29 @@ christmas:'Christmas is a Christian celebration of the birth of Jesus Christ on 
 continent:'The 7 continents are Africa, Asia, Europe, North America, South America, Australia, and Antarctica.',
 space:'Space is outside Earth, with stars, planets, the Moon, Sun, and galaxies.'};
 function setV(m){mode=m;speak('Hello Founder, this is my new voice')}
-function speak(t){speechSynthesis.cancel();t=t.replace(/[*#]/g,'').slice(0,500);
-t.match(/[^.!?]+[.!?]?/g).forEach(s=>{let u=new SpeechSynthesisUtterance(s),vs=speechSynthesis.getVoices(),us=vs.filter(v=>v.lang.startsWith('en'));
+function speak(t){speechSynthesis.cancel();t=t.replace(/[*#]/g,'').slice(0,600);
+t.match(/[^.!?\n]+[.!?]?/g).forEach(s=>{let u=new SpeechSynthesisUtterance(s),vs=speechSynthesis.getVoices(),us=vs.filter(v=>v.lang.startsWith('en'));
 u.voice=us.find(v=>/en-US/i.test(v.lang))||us[0];u.lang='en-US';
 u.pitch=mode=='male'?.55:mode=='robot'?.4:1.1;u.rate=.95;speechSynthesis.speak(u)})}
 function add(t,c=''){chat.innerHTML+=`<div class="msg ${c}">${t}</div>`;chat.scrollTop=99999;return chat.lastChild}
 function listen(){let r=new(window.SpeechRecognition||webkitSpeechRecognition)();r.lang='en-US';
 r.onresult=e=>{inp.value=e.results[0][0].transcript;send()};r.start()}
-async function brain(t){let low=t.toLowerCase();
+async function brain(t,box){let low=t.toLowerCase();
 for(let k in know)if(low.includes(k))return know[k];
 if(cache[t])return cache[t];
-let p='You are Siva, SkyNovex AI. You know whole world: all 7 continents, all countries, history, science, animals, music, sports, and space and universe outside Earth. Answer in 2 short simple sentences, no stars: '+t;
-for(let i=0;i<2;i++){try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(p));
+let p='You are Siva, SkyNovex AI. You know whole world: all 7 continents, all countries, history, science, and space. If you are not sure about a person, say I do not know for sure, do not invent. No stars. If user asks list or number like 10, give numbered list. Else answer 2 short simple sentences: '+t;
+for(let i=0;i<4;i++){box.textContent='🧠 Siva is thinking... '+(i+1);
+try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(p)+'&seed='+Math.random());
 let a=(await r.text()).replace(/[*#]/g,'');if(a&&!/Free limit|rate limit/i.test(a)){cache[t]=a;return a}}catch(e){}
-await new Promise(r=>setTimeout(r,5000))}
+await new Promise(r=>setTimeout(r,6000))}
 let q=t.replace(/what is the meaning of|what is|meaning of|who is|tell me about/gi,'').trim();
 try{let s=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q))).json();
-if(s.extract&&s.type!='disambiguation'){let a=s.extract.split('. ').slice(0,2).join('. ')+'.';cache[t]=a;return a}}catch(e){}
-return 'Sorry Founder, my brain is busy. Ask me again in 10 seconds.'}
+if(s.extract&&s.type!='disambiguation')return s.extract.split('. ').slice(0,2).join('. ')+'.'}catch(e){}
+return 'Sorry Founder, I do not know for sure. Please ask me again.'}
 async function send(){let t=inp.value.trim();if(!t)return;add(t,'me');inp.value='';
 if(/picture|image|draw/i.test(t)){let p=t.replace(/picture of|image of|draw|picture|image/gi,'').trim()||'beautiful art';
 add('🎨 Making picture...<br><img src="https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width=512&height=512&nologo=true">');
 speak('Making your picture Founder');return}
-let box=add('🧠 Siva is thinking...');let a=await brain(t);box.textContent=a;speak(a)}
+let box=add('🧠 Siva is thinking...');let a=await brain(t,box);box.textContent=a;speak(a)}
 inp.onkeydown=e=>{if(e.key=='Enter')send()};add('Hello Founder 👋 Ask me about world and space');
 </script></body></html>
