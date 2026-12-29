@@ -9,7 +9,7 @@ input{flex:1;padding:12px;border-radius:20px;border:0}button{background:#9333ea;
 <button onclick="setV('robot')">🤖 Robot AI</button>
 <div id="chat"></div><div class="bar"><button onclick="listen()">🎤</button>
 <input id="inp" placeholder="Ask Siva anything..."><button onclick="send()">Send</button></div>
-<script>let mode='female';
+<script>let mode='female',cache={};
 function setV(m){mode=m;speak('Hello Founder, this is my new voice')}
 function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.slice(0,300)),vs=speechSynthesis.getVoices(),us=vs.filter(v=>v.lang.startsWith('en'));
 u.voice=us.find(v=>/en-US/i.test(v.lang))||us[0];u.lang='en-US';
@@ -17,13 +17,19 @@ u.pitch=mode=='male'?.55:mode=='robot'?.4:1.1;u.rate=mode=='robot'?.85:1;speechS
 function add(t,c=''){chat.innerHTML+=`<div class="msg ${c}">${t}</div>`;chat.scrollTop=99999;return chat.lastChild}
 function listen(){let r=new(window.SpeechRecognition||webkitSpeechRecognition)();r.lang='en-US';
 r.onresult=e=>{inp.value=e.results[0][0].transcript;send()};r.start()}
+async function brain(t){
+if(cache[t])return cache[t];
+try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are Siva, SkyNovex AI. Answer short simple: '+t));
+let a=await r.text();if(a&&!/Free limit|rate limit/i.test(a)){cache[t]=a;return a}}catch(e){}
+try{let w=await(await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srsearch='+encodeURIComponent(t))).json();
+let title=w.query.search[0].title;
+let s=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title))).json();
+if(s.extract){cache[t]=s.extract;return s.extract}}catch(e){}
+await new Promise(r=>setTimeout(r,8000));return brain(t)}
 async function send(){let t=inp.value.trim();if(!t)return;add(t,'me');inp.value='';
 if(/picture|image|draw/i.test(t)){let p=t.replace(/picture of|image of|draw|picture|image/gi,'').trim()||'beautiful art';
 add('🎨 Making picture...<br><img src="https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width=512&height=512&nologo=true">');
 speak('Making your picture Founder');return}
-let box=add('🧠 Siva is thinking...');
-try{let q='You are Siva, SkyNovex AI. Answer short and simple: '+t;
-let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(q));let a=await r.text();
-box.textContent=a;speak(a)}catch(e){box.textContent='Founder, internet brain is busy. Try again.'}}
+let box=add('🧠 Siva is thinking...');let a=await brain(t);box.textContent=a;speak(a)}
 inp.onkeydown=e=>{if(e.key=='Enter')send()};add('Hello Founder 👋 Ask me anything, or say: picture of a lion king');
 </script></body></html>
