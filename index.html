@@ -9,24 +9,28 @@ h1{margin:20px 0 5px;font-size:42px}p{color:#b9c2ff}
 .msg{background:#1a2150;padding:12px;border-radius:14px;margin:10px 0}
 .me{background:#6d28ff}.msg img{width:100%;border-radius:12px;margin-top:8px}
 #bar{position:fixed;bottom:0;left:0;right:0;background:#0b0f2a;padding:12px;display:flex;gap:8px;max-width:620px;margin:auto}
-input{flex:1;padding:14px;border-radius:25px;border:0;font-size:16px}
-button{padding:14px 20px;border:0;border-radius:25px;background:#6d28ff;color:#fff}
+input{flex:1;padding:14px;border-radius:25px;border:0;font-size:16px;min-width:0}
+button{padding:14px 16px;border:0;border-radius:25px;background:#6d28ff;color:#fff;font-size:16px}
 </style></head><body>
 <h1>✨ SkyNovex</h1>
-<p>Your AI assistant Siva is ready. Ask for a picture!</p>
-<div id="chat"><div class="msg"><b>Siva:</b> Hello Founder!</div></div>
+<p>Your AI assistant Siva is ready. Talk or type!</p>
+<div id="chat"><div class="msg"><b>Siva:</b> Hello Founder! Tap the microphone and talk to me</div></div>
 <div style="height:90px"></div>
-<div id="bar"><input id="text" placeholder="Ask Siva anything...">
+<div id="bar"><button onclick="listen()">🎤</button><input id="text" placeholder="Ask Siva anything...">
 <button onclick="send()">Send</button></div>
 <script>
-function speak(w){speechSynthesis.cancel();let v=new SpeechSynthesisUtterance(w);v.lang="en-US";v.pitch=1.1;speechSynthesis.speak(v)}
+let myVoice=null;
+function pickVoice(){let vs=speechSynthesis.getVoices();myVoice=vs.find(v=>/Google US English|Aria|Jenny|Zira|Samantha/i.test(v.name))||vs.find(v=>v.lang=="en-US")||vs[0]}
+speechSynthesis.onvoiceschanged=pickVoice;pickVoice();
+function speak(w){speechSynthesis.cancel();let v=new SpeechSynthesisUtterance(w);if(myVoice)v.voice=myVoice;v.lang="en-US";v.pitch=1.25;v.rate=1.02;speechSynthesis.speak(v)}
 function add(who,html,me){let d=document.createElement("div");d.className="msg"+(me?" me":"");d.innerHTML="<b>"+who+":</b> "+html;chat.appendChild(d);scrollTo(0,document.body.scrollHeight);if(who=="Siva")speak(html.replace(/<[^>]*>/g,""))}
+function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){add("Siva","Sorry Founder, microphone is not working on this browser. Try Chrome");return}let r=new R();r.lang="en-US";text.placeholder="Listening... talk now 🎤";r.onresult=e=>{text.value=e.results[0][0].transcript;text.placeholder="Ask Siva anything...";send()};r.onerror=()=>{text.placeholder="Ask Siva anything...";add("Siva","I did not hear you Founder. Tap microphone and try again")};r.start()}
 function send(){let t=text.value.trim();if(!t)return;text.value="";add("You",t,1);let l=t.toLowerCase();
 if(l.includes("picture")||l.includes("image")||l.includes("draw")||l.includes("photo")||l.includes("pic")){
 let p=t.replace(/give me|show me|picture of|image of|draw|photo of|pics|pic/gi,"").trim()||t;
-add("Siva","Making your HD picture...<br><img src='https://image.pollinations.ai/prompt/"+encodeURIComponent(p+", ultra detailed, sharp, 4k")+"?width=1024&height=1024&model=flux&enhance=true&nologo=true&seed="+Math.floor(Math.random()*99999)+"'>");
-}else if(l.includes("hello")||l.includes("hi"))add("Siva","Hello Founder! Ask me for a picture");
-else if(l.includes("your name"))add("Siva","I am Siva, your SkyNovex AI");
-else add("Siva","I heard you Founder. Try: picture of "+t)}
+add("Siva","Okay Founder! Making your HD picture now!<br><img src='https://image.pollinations.ai/prompt/"+encodeURIComponent(p+", ultra detailed, sharp, 4k")+"?width=1024&height=1024&model=flux&enhance=true&nologo=true&seed="+Math.floor(Math.random()*99999)+"'>");
+}else if(l.includes("hello")||l.includes("hi"))add("Siva","Hey Founder! I missed you! I can hear you now!");
+else if(l.includes("your name"))add("Siva","I am Siva, your SkyNovex AI assistant!");
+else add("Siva","I heard you Founder! Try saying: picture of "+t)}
 text.onkeydown=e=>{if(e.key=="Enter")send()};
 </script></body></html>
