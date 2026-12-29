@@ -1,24 +1,54 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyNovex AI</title>
-<style>body{margin:0;font-family:Arial;background:#160a2e;color:#fff;text-align:center}h1{color:#c084fc}
-#chat{height:50vh;overflow:auto;padding:12px;text-align:left}.msg{background:#2e1065;padding:10px;margin:8px;border-radius:14px;white-space:pre-wrap}
-.me{background:#7c3aed;text-align:right}.msg img{width:100%;border-radius:12px}
-.bar{display:flex;gap:8px;padding:10px;align-items:center}input{flex:1;padding:13px;border-radius:20px;border:0}
-button{background:#9333ea;color:#fff;border:0;padding:11px;border-radius:20px}
-#mic{width:64px;height:64px;border-radius:50%;font-size:28px;flex:none;background:radial-gradient(circle at 35% 30%,#fff,#c084fc 25%,#7c3aed 55%,#2563eb);box-shadow:0 0 25px #a855f7,0 0 45px #2563eb;animation:pulse 1.6s infinite}
-#mic.on{background:radial-gradient(circle at 35% 30%,#fff,#fda4af,#e11d48);box-shadow:0 0 35px #f43f5e}
-@keyframes pulse{50%{transform:scale(1.08)}}#status{color:#c084fc;height:20px}</style></head>
-<body><h1>✨ SkyNovex AI</h1><p>Siva is listening 👂</p>
-<button onclick="setV('female')">🇺🇸 American Female</button>
-<button onclick="setV('male')">🇺🇸 American Male</button>
-<button onclick="setV('robot')">🤖 Robot AI</button>
-<div id="chat"></div><div id="status"></div>
-<div class="bar"><input id="inp" placeholder="Ask Siva anything...">
-<button onclick="send()">Send</button><button id="mic" onclick="listen()">🎤</button></div>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#fff;min-height:100vh;
+background:linear-gradient(135deg,#160a2e,#4c1d95,#1d4ed8,#86198f,#160a2e);background-size:300% 300%;animation:bg 12s infinite}
+@keyframes bg{50%{background-position:100% 50%}}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px}
+.logo{font-size:23px;font-weight:bold;color:#fff;text-shadow:0 0 15px #c084fc}
+.icon{background:rgba(255,255,255,.15);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:19px}
+.voices{text-align:center}.voices button{background:rgba(0,0,0,.35);color:#fff;border:1px solid #c084fc;padding:8px;border-radius:18px}
+#chat{height:47vh;overflow:auto;padding:12px}
+.msg{background:linear-gradient(135deg,rgba(124,58,237,.85),rgba(37,99,235,.75));padding:12px;margin:8px;border-radius:18px;white-space:pre-wrap;line-height:1.45;box-shadow:0 0 14px rgba(168,85,247,.55)}
+.me{background:linear-gradient(135deg,#db2777,#7c3aed);margin-left:55px}.msg img{width:100%;border-radius:14px}
+.chips{display:flex;gap:8px;overflow:auto;padding:8px}.chips button{flex:none;background:rgba(0,0,0,.4);color:#fff;border:1px solid #c084fc;padding:10px;border-radius:18px}
+#panel{display:none;background:rgba(0,0,0,.55);margin:8px;padding:12px;border-radius:18px;font-size:28px;line-height:1.7}
+#panel span{cursor:pointer}.menu{display:none;gap:8px;padding:8px}.menu button{flex:1;background:rgba(0,0,0,.45);color:#fff;border:1px solid #c084fc;padding:13px;border-radius:16px}
+.bar{display:flex;gap:7px;padding:10px;align-items:center}
+input{flex:1;padding:14px;border-radius:24px;border:0;font-size:16px}
+.small{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:21px;flex:none}
+#send{background:#9333ea}
+#mic{width:60px;height:60px;border-radius:50%;font-size:26px;flex:none;border:0;color:#fff;background:radial-gradient(circle at 35% 30%,#fff,#c084fc 25%,#7c3aed 55%,#2563eb);box-shadow:0 0 25px #a855f7;animation:pulse 1.6s infinite}
+#mic.on{background:radial-gradient(circle at 35% 30%,#fff,#fda4af,#e11d48)}
+@keyframes pulse{50%{transform:scale(1.08)}}#status{text-align:center;height:20px}</style></head>
+<body>
+<div class="top"><button class="icon">☰</button><div class="logo">✨ SkyNovex AI</div>
+<button class="icon" onclick="location.reload()">＋</button></div>
+<div class="voices"><button onclick="setV('female')">🇺🇸 Female</button>
+<button onclick="setV('male')">🇺🇸 Male</button><button onclick="setV('robot')">🤖 Robot</button></div>
+<div id="chat"></div>
+<div class="chips"><button onclick="quick('Tell me history about Nigeria')">🇳🇬 Nigeria history</button>
+<button onclick="quick('Picture of a lion king')">🎨 Make picture</button>
+<button onclick="quick('Name the 7 continents')">🌍 7 continents</button>
+<button onclick="quick('What is on Mars?')">🚀 Mars</button></div>
+<div id="panel"></div>
+<div class="menu" id="menu"><button onclick="quick('Picture of beautiful space')">🖼️ Picture</button>
+<button onclick="add('🎬 Video is coming soon Founder')">🎬 Video</button>
+<button onclick="document.getElementById('file').click()">📁 Upload</button></div>
+<input type="file" id="file" accept="image/*" hidden><div id="status"></div>
+<div class="bar"><button class="small" onclick="menu.style.display=menu.style.display=='flex'?'none':'flex'">＋</button>
+<button class="small" onclick="toggleEmoji()">😊</button>
+<input id="inp" placeholder="Ask Siva anything...">
+<button class="small" id="send" onclick="send()">➤</button>
+<button id="mic" onclick="listen()">🎤</button></div>
 <script>let mode='female',cache={};
 let know={obo:'OBO is Davido, famous Nigerian singer. OBO means Omo Baba Olowo.',
 christmas:'Christmas is a Christian celebration of the birth of Jesus Christ on December 25.',
 continent:'The 7 continents are Africa, Asia, Europe, North America, South America, Australia, and Antarctica.',
 space:'Space is outside Earth, with stars, planets, the Moon, Sun, and galaxies.'};
+'😀😂😍🥰😎🤔😢👍👏🙏🔥✨🎉❤️💜🌍🚀🎤🎨⚽🎵🇳🇬'.split('').forEach(e=>{
+let s=document.createElement('span');s.textContent=e;s.onclick=()=>inp.value+=e;panel.appendChild(s)});
+function toggleEmoji(){panel.style.display=panel.style.display=='block'?'none':'block'}
+function quick(t){inp.value=t;send()}
+file.onchange=()=>{let f=file.files[0];if(f)add('🖼️ Your picture<br><img src="'+URL.createObjectURL(f)+'">')};
 function setV(m){mode=m;speak('Hello Founder Kefas, this is my new voice')}
 function speak(t){speechSynthesis.cancel();t=t.replace(/[*#]/g,'').slice(0,800);
 t.match(/[^.!?\n]+[.!?]?/g).forEach(s=>{let u=new SpeechSynthesisUtterance(s),vs=speechSynthesis.getVoices(),us=vs.filter(v=>v.lang.startsWith('en'));
@@ -26,31 +56,30 @@ u.voice=us.find(v=>/en-US/i.test(v.lang))||us[0];u.lang='en-US';
 u.pitch=mode=='male'?.55:mode=='robot'?.4:1.1;u.rate=.95;speechSynthesis.speak(u)})}
 function add(t,c=''){chat.innerHTML+=`<div class="msg ${c}">${t}</div>`;chat.scrollTop=99999;return chat.lastChild}
 function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R){status.textContent='Mic needs Chrome browser Founder';return}
+if(!R){status.textContent='Mic needs Chrome';return}
 let r=new R();r.lang='en-US';r.interimResults=true;
-r.onstart=()=>{mic.classList.add('on');status.textContent='🔴 Listening... speak now Founder'};
+r.onstart=()=>{mic.classList.add('on');status.textContent='🔴 Listening... speak now'};
 r.onresult=e=>{let t='';for(let x of e.results)t+=x[0].transcript;inp.value=t;
 if(e.results[e.results.length-1].isFinal){r.stop();send()}};
-r.onerror=e=>{status.textContent='Mic error: '+e.error+'. Allow microphone permission'};
-r.onend=()=>{mic.classList.remove('on');if(status.textContent.includes('Listening'))status.textContent=''};
-r.start()}
+r.onerror=e=>status.textContent='Mic error: '+e.error;
+r.onend=()=>{mic.classList.remove('on');status.textContent=''};r.start()}
 async function brain(t,box){let low=t.toLowerCase();
+if(/stupid|useless|shut up|idiot|fool|nonsense/.test(low))
+return 'I am sorry Founder Kefas 🙏 Please forgive me. I will try better. Tell me what you want me to fix.';
 for(let k in know)if(low.includes(k))return know[k];
 if(low.includes('my name'))return 'Your name is Kefas Haruna, Founder of SkyNovex AI.';
 if(cache[t])return cache[t];
-let p='You are Siva, SkyNovex AI, smart and confident. User is Founder Kefas Haruna. You know whole world: 7 continents, all countries, history, science, space, music, sports. Always answer known facts with confidence. Never say you are small mind. Only say I do not know for sure for a private unknown person. Use very simple easy English. No stars. If list or number like 10, give numbered list. If history or story, give 5 short sentences. Else 2 short sentences. Question: '+t;
+let p='You are Siva, SkyNovex AI, smart, kind and polite. User is Founder Kefas Haruna. You know whole world: 7 continents, countries, history, science, space. If user is rude or angry, apologize politely first, stay calm, never insult back. Answer known facts with confidence. Simple easy English. No stars. If list, numbered list. If history, 5 short sentences. Else 2 short sentences. Question: '+t;
 for(let i=0;i<4;i++){box.textContent='🧠 Siva is thinking... '+(i+1);
 try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(p));
 let a=(await r.text()).replace(/[*#]/g,'');if(a&&!/Free limit|rate limit/i.test(a)){cache[t]=a;return a}}catch(e){}
 await new Promise(r=>setTimeout(r,6000))}
-let q=t.replace(/history about|what is|meaning of|who is|tell me about/gi,'').trim();
-try{let s=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q))).json();
-if(s.extract&&s.type!='disambiguation')return s.extract.split('. ').slice(0,3).join('. ')+'.'}catch(e){}
-return 'Sorry Founder Kefas, please ask me again.'}
-async function send(){let t=inp.value.trim();if(!t)return;add(t,'me');inp.value='';
+return 'I am sorry Founder Kefas 🙏 Please ask me again.'}
+async function send(){let t=inp.value.trim();if(!t)return;add(t,'me');inp.value='';panel.style.display='none';
 if(/picture|image|draw/i.test(t)){let p=t.replace(/picture of|image of|draw|picture|image/gi,'').trim()||'beautiful art';
 add('🎨 Making picture...<br><img src="https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width=512&height=512&nologo=true">');
 speak('Making your picture Founder');return}
 let box=add('🧠 Siva is thinking...');let a=await brain(t,box);box.textContent=a;speak(a)}
-inp.onkeydown=e=>{if(e.key=='Enter')send()};add('Hello Founder Kefas 👋 Tap glowing mic at right and speak');
+inp.onkeydown=e=>{if(e.key=='Enter')send()};
+add('Hello Founder Kefas 👋 I am Siva, kind and polite. Ask me anything 🌍🚀');
 </script></body></html>
