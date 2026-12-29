@@ -96,3 +96,5 @@ let box=add('🧠 Siva is thinking...');let a=await brain(t,box);box.textContent
 inp.onkeydown=e=>{if(e.key=='Enter')send()};
 add('Hello Founder Kefas 👋 I am Siva. Ask me anything 🌍🚀');
 </script></body></html>
+try{let w=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t.replace(/who is|what is|\?/gi,'').trim()));
+let j=await w.json();if(j.extract)return j.extract.split('. ').slice(0,2).join('. ')+'.'}catch(e){}
