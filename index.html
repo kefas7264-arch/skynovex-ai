@@ -1,14 +1,23 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyNovex AI</title>
 <style>body{margin:0;font-family:Arial;background:#160a2e;color:#fff;text-align:center}h1{color:#c084fc}
-#chat{height:52vh;overflow:auto;padding:12px;text-align:left}.msg{background:#2e1065;padding:10px;margin:8px;border-radius:14px;white-space:pre-wrap}
-.me{background:#7c3aed;text-align:right}.msg img{width:100%;border-radius:12px}.bar{display:flex;gap:6px;padding:10px}
-input{flex:1;padding:12px;border-radius:20px;border:0}button{background:#9333ea;color:#fff;border:0;padding:11px;border-radius:20px}</style></head>
+#chat{height:50vh;overflow:auto;padding:12px;text-align:left}.msg{background:#2e1065;padding:10px;margin:8px;border-radius:14px;white-space:pre-wrap}
+.me{background:#7c3aed;text-align:right}.msg img{width:100%;border-radius:12px}
+.bar{display:flex;gap:8px;padding:10px;align-items:center}
+input{flex:1;padding:13px;border-radius:20px;border:0}
+button{background:#9333ea;color:#fff;border:0;padding:11px;border-radius:20px}
+#mic{width:64px;height:64px;border-radius:50%;font-size:28px;flex:none;
+background:radial-gradient(circle at 35% 30%,#fff,#c084fc 25%,#7c3aed 55%,#2563eb);
+box-shadow:0 0 25px #a855f7,0 0 45px #2563eb;animation:pulse 1.6s infinite}
+#mic.on{background:radial-gradient(circle at 35% 30%,#fff,#fda4af,#e11d48);box-shadow:0 0 35px #f43f5e}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#status{color:#c084fc;height:20px}</style></head>
 <body><h1>✨ SkyNovex AI</h1><p>Siva is listening 👂</p>
 <button onclick="setV('female')">🇺🇸 American Female</button>
 <button onclick="setV('male')">🇺🇸 American Male</button>
 <button onclick="setV('robot')">🤖 Robot AI</button>
-<div id="chat"></div><div class="bar"><button onclick="listen()">🎤</button>
-<input id="inp" placeholder="Ask Siva anything..."><button onclick="send()">Send</button></div>
+<div id="chat"></div><div id="status"></div>
+<div class="bar"><input id="inp" placeholder="Ask Siva anything...">
+<button onclick="send()">Send</button><button id="mic" onclick="listen()">🎤</button></div>
 <script>let mode='female',cache={};
 let know={obo:'OBO is Davido, famous Nigerian singer. OBO means Omo Baba Olowo.',
 christmas:'Christmas is a Christian celebration of the birth of Jesus Christ on December 25.',
@@ -20,12 +29,19 @@ t.match(/[^.!?\n]+[.!?]?/g).forEach(s=>{let u=new SpeechSynthesisUtterance(s),vs
 u.voice=us.find(v=>/en-US/i.test(v.lang))||us[0];u.lang='en-US';
 u.pitch=mode=='male'?.55:mode=='robot'?.4:1.1;u.rate=.95;speechSynthesis.speak(u)})}
 function add(t,c=''){chat.innerHTML+=`<div class="msg ${c}">${t}</div>`;chat.scrollTop=99999;return chat.lastChild}
-function listen(){let r=new(window.SpeechRecognition||webkitSpeechRecognition)();r.lang='en-US';
-r.onresult=e=>{inp.value=e.results[0][0].transcript;send()};r.start()}
+function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){status.textContent='Mic needs Chrome browser Founder';return}
+let r=new R();r.lang='en-US';r.interimResults=true;
+r.onstart=()=>{mic.classList.add('on');status.textContent='🔴 Listening... speak now Founder'};
+r.onresult=e=>{let t='';for(let x of e.results)t+=x[0].transcript;inp.value=t;
+if(e.results[e.results.length-1].isFinal){r.stop();send()}};
+r.onerror=e=>{status.textContent='Mic error: '+e.error+'. Allow microphone permission'};
+r.onend=()=>{mic.classList.remove('on');if(status.textContent.includes('Listening'))status.textContent=''};
+r.start()}
 async function brain(t,box){let low=t.toLowerCase();
 for(let k in know)if(low.includes(k))return know[k];
 if(cache[t])return cache[t];
-let p='You are Siva, SkyNovex AI. You know whole world: all 7 continents, all countries, history, science, and space. If you are not sure about a person, say I do not know for sure, do not invent. No stars. If user asks list or number like 10, give numbered list. Else answer 2 short simple sentences: '+t;
+let p='You are Siva, SkyNovex AI. You know whole world: all 7 continents, all countries, history, science, and space. If not sure about a person, say I do not know for sure, do not invent. No stars. If user asks list or number like 10, give numbered list. Else 2 short simple sentences: '+t;
 for(let i=0;i<4;i++){box.textContent='🧠 Siva is thinking... '+(i+1);
 try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(p)+'&seed='+Math.random());
 let a=(await r.text()).replace(/[*#]/g,'');if(a&&!/Free limit|rate limit/i.test(a)){cache[t]=a;return a}}catch(e){}
@@ -39,5 +55,5 @@ if(/picture|image|draw/i.test(t)){let p=t.replace(/picture of|image of|draw|pict
 add('🎨 Making picture...<br><img src="https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width=512&height=512&nologo=true">');
 speak('Making your picture Founder');return}
 let box=add('🧠 Siva is thinking...');let a=await brain(t,box);box.textContent=a;speak(a)}
-inp.onkeydown=e=>{if(e.key=='Enter')send()};add('Hello Founder 👋 Ask me about world and space');
+inp.onkeydown=e=>{if(e.key=='Enter')send()};add('Hello Founder 👋 Tap glowing mic at right and speak');
 </script></body></html>
