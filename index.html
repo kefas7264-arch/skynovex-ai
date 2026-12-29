@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +18,7 @@ button{padding:14px 20px;border:none;border-radius:25px;background:#6d28ff;color
 </head>
 <body>
 <h1>✨ SkyNovex</h1>
-<p>Your AI  is ready for a picture!</p>
+<p>Your AI assistant Siva is ready. Ask for a picture!</p>
 <div id="chat">
 <div class="msg"><b>Siva:</b> Hello Founder! Try: picture of a happy family</div>
 </div>
@@ -42,7 +43,9 @@ add("You",t,true);
 let low=t.toLowerCase();
 if(low.includes("picture")||low.includes("image")||low.includes("draw")||low.includes("photo")||low.includes("pic")){
 let prompt=t.replace(/give me|show me|picture of|image of|draw|photo of|pics|pic/gi,"").trim()||t;
-add("Siva","Making your picture... ⏳<br><img src='https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width=1024&height=1024&nologo=true'>");
+prompt=prompt+", ultra detailed, sharp focus, high quality, 4k";
+let seed=Math.floor(Math.random()*99999);
+add("Siva","Making your HD picture... ⏳<br><img src='https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width=1024&height=1024&model=flux&enhance=true&nologo=true&seed="+seed+"'>");
 }else if(low.includes("hello")||low.includes("hi")){
 add("Siva","Hello Founder! 👋 Ask me for a picture, like: picture of a lion");
 }else if(low.includes("your name")){
@@ -55,4 +58,3 @@ document.getElementById("text").addEventListener("keydown",function(e){if(e.key=
 </script>
 </body>
 </html>
-
