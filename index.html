@@ -1,3 +1,4 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyNovex AI</title>
 <style>body{margin:0;font-family:Arial;background:#160a2e;color:#fff;text-align:center}h1{color:#c084fc}
 #chat{height:50vh;overflow:auto;padding:12px;text-align:left}.msg{background:#2e1065;padding:10px;margin:8px;border-radius:14px;white-space:pre-wrap}
 .me{background:#7c3aed;text-align:right}.msg img{width:100%;border-radius:12px}
@@ -17,10 +18,9 @@ button{background:#9333ea;color:#fff;border:0;padding:11px;border-radius:20px}
 let know={obo:'OBO is Davido, famous Nigerian singer. OBO means Omo Baba Olowo.',
 christmas:'Christmas is a Christian celebration of the birth of Jesus Christ on December 25.',
 continent:'The 7 continents are Africa, Asia, Europe, North America, South America, Australia, and Antarctica.',
-space:'Space is outside Earth, with stars, planets, the Moon, Sun, and galaxies.',
-kefas:'Your name is Kefas, Founder of SkyNovex AI.'};
+space:'Space is outside Earth, with stars, planets, the Moon, Sun, and galaxies.'};
 function setV(m){mode=m;speak('Hello Founder Kefas, this is my new voice')}
-function speak(t){speechSynthesis.cancel();t=t.replace(/[*#]/g,'').slice(0,600);
+function speak(t){speechSynthesis.cancel();t=t.replace(/[*#]/g,'').slice(0,800);
 t.match(/[^.!?\n]+[.!?]?/g).forEach(s=>{let u=new SpeechSynthesisUtterance(s),vs=speechSynthesis.getVoices(),us=vs.filter(v=>v.lang.startsWith('en'));
 u.voice=us.find(v=>/en-US/i.test(v.lang))||us[0];u.lang='en-US';
 u.pitch=mode=='male'?.55:mode=='robot'?.4:1.1;u.rate=.95;speechSynthesis.speak(u)})}
@@ -35,12 +35,22 @@ r.onerror=e=>{status.textContent='Mic error: '+e.error+'. Allow microphone permi
 r.onend=()=>{mic.classList.remove('on');if(status.textContent.includes('Listening'))status.textContent=''};
 r.start()}
 async function brain(t,box){let low=t.toLowerCase();
-for(let k in know)if(low.includes(k)&&k!='kefas')return know[k];
-if(low.includes('my name'))return know.kefas;
+for(let k in know)if(low.includes(k))return know[k];
+if(low.includes('my name'))return 'Your name is Kefas Haruna, Founder of SkyNovex AI.';
 if(cache[t])return cache[t];
-let p='You are Siva, SkyNovex AI. User is Founder Kefas. You know whole world: 7 continents, all countries, history, science, space. Use very simple easy English, small words. If not sure, say I do not know for sure, do not invent. No stars. If user asks list or number like 10, give numbered list. Else 2 short sentences. Question: '+t;
+let p='You are Siva, SkyNovex AI, smart and confident. User is Founder Kefas Haruna. You know whole world: 7 continents, all countries, history, science, space, music, sports. Always answer known facts with confidence. Never say you are small mind. Only say I do not know for sure for a private unknown person. Use very simple easy English. No stars. If list or number like 10, give numbered list. If history or story, give 5 short sentences. Else 2 short sentences. Question: '+t;
 for(let i=0;i<4;i++){box.textContent='🧠 Siva is thinking... '+(i+1);
 try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(p));
 let a=(await r.text()).replace(/[*#]/g,'');if(a&&!/Free limit|rate limit/i.test(a)){cache[t]=a;return a}}catch(e){}
 await new Promise(r=>setTimeout(r,6000))}
-let q=t.replace(/what is the meaning of|what is|meaning of|who is|tell me about/gi,'').trim();
+let q=t.replace(/history about|what is|meaning of|who is|tell me about/gi,'').trim();
+try{let s=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q))).json();
+if(s.extract&&s.type!='disambiguation')return s.extract.split('. ').slice(0,3).join('. ')+'.'}catch(e){}
+return 'Sorry Founder Kefas, please ask me again.'}
+async function send(){let t=inp.value.trim();if(!t)return;add(t,'me');inp.value='';
+if(/picture|image|draw/i.test(t)){let p=t.replace(/picture of|image of|draw|picture|image/gi,'').trim()||'beautiful art';
+add('🎨 Making picture...<br><img src="https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width=512&height=512&nologo=true">');
+speak('Making your picture Founder');return}
+let box=add('🧠 Siva is thinking...');let a=await brain(t,box);box.textContent=a;speak(a)}
+inp.onkeydown=e=>{if(e.key=='Enter')send()};add('Hello Founder Kefas 👋 Tap glowing mic at right and speak');
+</script></body></html>
