@@ -1,36 +1,55 @@
-<html><head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SkyNovex AI</title>
-<style>
-body{margin:0;font-family:Arial;background:#0b0f2a;color:#fff;text-align:center}
-h1{margin:20px 0 5px;font-size:42px}p{color:#b9c2ff}
-#chat{max-width:600px;margin:15px auto;padding:10px;text-align:left}
-.msg{background:#1a2150;padding:12px;border-radius:14px;margin:10px 0}
-.me{background:#6d28ff}.msg img{width:100%;border-radius:12px;margin-top:8px}
-#bar{position:fixed;bottom:0;left:0;right:0;background:#0b0f2a;padding:12px;display:flex;gap:8px;max-width:620px;margin:auto}
-input{flex:1;padding:14px;border-radius:25px;border:0;font-size:16px;min-width:0}
-button{padding:14px 16px;border:0;border-radius:25px;background:#6d28ff;color:#fff;font-size:16px}
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyNovex AI</title><style>
+body{margin:0;font-family:Arial;background:#160a2e;color:white;text-align:center}
+h1{color:#c084fc}p{color:#ddd}
+#chat{height:50vh;overflow:auto;padding:12px;text-align:left}
+.msg{background:#2e1065;padding:10px;margin:8px;border-radius:14px}
+.me{background:#7c3aed;text-align:right}
+.msg img{width:100%;border-radius:12px}
+.bar{display:flex;gap:6px;padding:10px}
+input{flex:1;padding:12px;border-radius:20px;border:0}
+button{background:#9333ea;color:white;border:0;padding:11px;border-radius:20px}
+select{width:92%;padding:11px;border-radius:20px;margin:6px}
 </style></head><body>
-<h1>✨ SkyNovex</h1>
-<p>Your AI assistant Siva is ready. Talk or type!</p>
-<div id="chat"><div class="msg"><b>Siva:</b> Hello Founder! Tap the microphone and talk to me</div></div>
-<div style="height:90px"></div>
-<div id="bar"><button onclick="listen()">🎤</button><input id="text" placeholder="Ask Siva anything...">
-<button onclick="send()">Send</button></div>
+<h1>✨ SkyNovex AI</h1><p>Siva is listening 👂</p>
+<div>
+<button onclick="setVoice('female')">🇺🇸 American Female</button>
+<button onclick="setVoice('male')">🇺🇸 American Male</button>
+<button onclick="setVoice('robot')">🤖 Robot AI</button>
+</div>
+<select id="voiceSel" onchange="pickVoice()"></select>
+<div id="chat"></div>
+<div class="bar">
+<button onclick="listen()">🎤</button>
+<input id="inp" placeholder="Type or talk to Siva...">
+<button onclick="send()">Send</button>
+</div>
 <script>
-let myVoice=null;
-function pickVoice(){let vs=speechSynthesis.getVoices();myVoice=vs.find(v=>/Google US English|Aria|Jenny|Zira|Samantha/i.test(v.name))||vs.find(v=>v.lang=="en-US")||vs[0]}
-speechSynthesis.onvoiceschanged=pickVoice;pickVoice();
-function speak(w){speechSynthesis.cancel();let v=new SpeechSynthesisUtterance(w);if(myVoice)v.voice=myVoice;v.lang="en-US";v.pitch=1.25;v.rate=1.02;speechSynthesis.speak(v)}
-function add(who,html,me){let d=document.createElement("div");d.className="msg"+(me?" me":"");d.innerHTML="<b>"+who+":</b> "+html;chat.appendChild(d);scrollTo(0,document.body.scrollHeight);if(who=="Siva")speak(html.replace(/<[^>]*>/g,""))}
-function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){add("Siva","Sorry Founder, microphone is not working on this browser. Try Chrome");return}let r=new R();r.lang="en-US";text.placeholder="Listening... talk now 🎤";r.onresult=e=>{text.value=e.results[0][0].transcript;text.placeholder="Ask Siva anything...";send()};r.onerror=()=>{text.placeholder="Ask Siva anything...";add("Siva","I did not hear you Founder. Tap microphone and try again")};r.start()}
-function send(){let t=text.value.trim();if(!t)return;text.value="";add("You",t,1);let l=t.toLowerCase();
-if(l.includes("picture")||l.includes("image")||l.includes("draw")||l.includes("photo")||l.includes("pic")){
-let p=t.replace(/give me|show me|picture of|image of|draw|photo of|pics|pic/gi,"").trim()||t;
-add("Siva","Okay Founder! Making your HD picture now!<br><img src='https://image.pollinations.ai/prompt/"+encodeURIComponent(p+", ultra detailed, sharp, 4k")+"?width=1024&height=1024&model=flux&enhance=true&nologo=true&seed="+Math.floor(Math.random()*99999)+"'>");
-}else if(l.includes("hello")||l.includes("hi"))add("Siva","Hey Founder! I missed you! I can hear you now!");
-else if(l.includes("your name"))add("Siva","I am Siva, your SkyNovex AI assistant!");
-else add("Siva","I heard you Founder! Try saying: picture of "+t)}
-text.onkeydown=e=>{if(e.key=="Enter")send()};
+let mode='female',chosen=null,voices=[];
+function load(){voices=speechSynthesis.getVoices();
+voiceSel.innerHTML=voices.map((v,i)=>`<option value="${i}">${v.name} (${v.lang})</option>`).join('');}
+load();speechSynthesis.onvoiceschanged=load;
+function setVoice(m){mode=m;chosen=null;speak('Hello Founder, this is my new voice');}
+function pickVoice(){chosen=voices[voiceSel.value];speak('Hello Founder, you chose this voice');}
+function getVoice(){if(chosen)return chosen;
+let us=voices.filter(v=>v.lang=='en-US');
+if(mode=='female')return us.find(v=>/female|samantha|zira|aria|jenny/i.test(v.name))||us[0];
+if(mode=='male')return us.find(v=>/male|david|guy|christopher/i.test(v.name))||us[1]||us[0];
+return us[0];}
+function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);
+u.voice=getVoice();u.lang='en-US';u.pitch=mode=='robot'?0.4:1;u.rate=mode=='robot'?0.85:1;
+speechSynthesis.speak(u);}
+function add(t,c=''){chat.innerHTML+=`<div class="msg ${c}">${t}</div>`;chat.scrollTop=99999;}
+function listen(){let r=new(window.SpeechRecognition||webkitSpeechRecognition)();
+r.lang='en-US';r.onresult=e=>{inp.value=e.results[0][0].transcript;send();};r.start();}
+function send(){let t=inp.value.trim();if(!t)return;add(t,'me');inp.value='';
+if(/picture|image|draw/i.test(t)){let p=t.replace(/picture of|image of|draw|picture|image/gi,'').trim()||'beautiful art';
+add('🎨 Making your picture, Founder...<br><img src="https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width=512&height=512&nologo=true">');
+speak('Making your picture, Founder');return;}
+let a='Hello Founder, I heard you say: '+t;
+if(/your name|who are you/i.test(t))a='I am Siva, your SkyNovex AI';
+add(a);speak(a);}
+inp.onkeydown=e=>{if(e.key=='Enter')send();};
+add('Hello Founder 👋 Choose my voice, or say: picture of a lion king');
 </script></body></html>
-
