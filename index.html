@@ -19,12 +19,13 @@ function add(t,c=''){chat.innerHTML+=`<div class="msg ${c}">${t}</div>`;chat.scr
 function listen(){let r=new(window.SpeechRecognition||webkitSpeechRecognition)();r.lang='en-US';
 r.onresult=e=>{inp.value=e.results[0][0].transcript;send()};r.start()}
 async function brain(t){if(cache[t])return cache[t];
-try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are Siva. Answer in 2 short sentences, no stars: '+t));
+for(let i=0;i<2;i++){try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are Siva. Answer in 2 short simple sentences, no stars: '+t));
 let a=(await r.text()).replace(/[*#]/g,'');if(a&&!/Free limit|rate limit/i.test(a)){cache[t]=a;return a}}catch(e){}
-try{let w=await(await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srsearch='+encodeURIComponent(t))).json();
-let s=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(w.query.search[0].title))).json();
+await new Promise(r=>setTimeout(r,5000))}
+let q=t.replace(/what is the meaning of|what is|meaning of|who is|tell me about/gi,'').trim();
+try{let s=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q))).json();
 let a=s.extract.split('. ').slice(0,2).join('. ')+'.';cache[t]=a;return a}catch(e){}
-await new Promise(r=>setTimeout(r,8000));return brain(t)}
+return 'Sorry Founder, my brain is busy. Ask me again in 10 seconds.'}
 async function send(){let t=inp.value.trim();if(!t)return;add(t,'me');inp.value='';
 if(/picture|image|draw/i.test(t)){let p=t.replace(/picture of|image of|draw|picture|image/gi,'').trim()||'beautiful art';
 add('🎨 Making picture...<br><img src="https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width=512&height=512&nologo=true">');
