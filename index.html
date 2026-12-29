@@ -28,12 +28,23 @@ button{padding:14px 20px;border:none;border-radius:25px;background:#6d28ff;color
 <button onclick="send()">Send</button>
 </div>
 <script>
+function speak(words){
+speechSynthesis.cancel();
+let voice=new SpeechSynthesisUtterance(words);
+voice.lang="en-US";
+voice.rate=1;
+voice.pitch=1.1;
+speechSynthesis.speak(voice);
+}
 function add(who,html,me){
 let d=document.createElement("div");
 d.className="msg"+(me?" me":"");
 d.innerHTML="<b>"+who+":</b> "+html;
 document.getElementById("chat").appendChild(d);
 window.scrollTo(0,document.body.scrollHeight);
+if(who==="Siva"){
+speak(html.replace(/<[^>]*>/g,""));
+}
 }
 function send(){
 let t=document.getElementById("text").value.trim();
@@ -45,11 +56,11 @@ if(low.includes("picture")||low.includes("image")||low.includes("draw")||low.inc
 let prompt=t.replace(/give me|show me|picture of|image of|draw|photo of|pics|pic/gi,"").trim()||t;
 prompt=prompt+", ultra detailed, sharp focus, high quality, 4k";
 let seed=Math.floor(Math.random()*99999);
-add("Siva","Making your HD picture... ⏳<br><img src='https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width=1024&height=1024&model=flux&enhance=true&nologo=true&seed="+seed+"'>");
+add("Siva","Making your HD picture...<br><img src='https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width=1024&height=1024&model=flux&enhance=true&nologo=true&seed="+seed+"'>");
 }else if(low.includes("hello")||low.includes("hi")){
-add("Siva","Hello Founder! 👋 Ask me for a picture, like: picture of a lion");
+add("Siva","Hello Founder! Ask me for a picture, like: picture of a lion");
 }else if(low.includes("your name")){
-add("Siva","I am Siva, your SkyNovex AI ✨");
+add("Siva","I am Siva, your SkyNovex AI");
 }else{
 add("Siva","I heard you, Founder. Try: picture of "+t);
 }
