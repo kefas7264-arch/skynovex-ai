@@ -58,14 +58,4 @@ prompt=prompt+", ultra detailed, sharp focus, high quality, 4k";
 let seed=Math.floor(Math.random()*99999);
 add("Siva","Making your HD picture...<br><img src='https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width=1024&height=1024&model=flux&enhance=true&nologo=true&seed="+seed+"'>");
 }else if(low.includes("hello")||low.includes("hi")){
-add("Siva","Hello Founder! Ask me for a picture, like: picture of a lion");
-}else if(low.includes("your name")){
-add("Siva","I am Siva, your SkyNovex AI");
-}else{
-add("Siva","I heard you, Founder. Try: picture of "+t);
-}
-}
-document.getElementById("text").addEventListener("keydown",function(e){if(e.key==="Enter")send()});
-</script>
-</body>
-</html>
+add("Siva","Hello Founder! Ask me for a picture, like: picture of a lion
