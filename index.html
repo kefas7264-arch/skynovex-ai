@@ -1,40 +1,45 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyNovex AI</title>
 <style>*{box-sizing:border-box;margin:0;font-family:Arial}
-body{height:100dvh;display:flex;flex-direction:column;color:#fff;background:linear-gradient(160deg,#160a2e,#3b0764,#1e3a8a);background-size:200% 200%;animation:bg 14s infinite}
+body{height:100dvh;display:flex;flex-direction:column;color:#fff;overflow:hidden;
+background:radial-gradient(circle at 20% 10%,#7c3aed88,transparent 35%),radial-gradient(circle at 85% 20%,#2563eb88,transparent 35%),linear-gradient(160deg,#0f0524,#3b0764,#172554);background-size:200% 200%;animation:bg 14s infinite}
 @keyframes bg{50%{background-position:100% 50%}}
-header{height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.16)}
-.logo{font-size:21px;font-weight:bold;text-shadow:0 0 14px #c084fc}
+header{height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:rgba(255,255,255,.07);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.16)}
+.logo{font-size:21px;font-weight:bold;background:linear-gradient(90deg,#fff,#c084fc,#60a5fa);-webkit-background-clip:text;color:transparent}
 .icon{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px}
-.voices{flex:none;display:flex;justify-content:center;gap:8px;padding:10px}
-.voices button{background:rgba(0,0,0,.3);color:#fff;border:1px solid #a855f7;padding:8px 12px;border-radius:18px}
-#chat{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:82%;align-self:flex-start;background:linear-gradient(135deg,#6d28d9,#2563eb);padding:12px 14px;border-radius:18px 18px 18px 6px;line-height:1.45;white-space:pre-wrap}
+.hero{flex:none;text-align:center;padding:10px 10px 2px}
+.orb{width:64px;height:64px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 32% 28%,#fff,#e9d5ff 18%,#a855f7 48%,#2563eb 78%);box-shadow:0 0 35px #a855f7,0 0 70px #2563eb66;animation:float 2.4s infinite}
+@keyframes float{50%{transform:translateY(-5px) scale(1.04)}}
+.hero b{font-size:19px}.hero p{color:#ddd6fe;font-size:13px;margin-top:2px}
+.voices{flex:none;display:flex;justify-content:center;gap:8px;padding:9px}
+.voices button{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);color:#fff;border:1px solid #a855f7;padding:8px 12px;border-radius:18px}
+#chat{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;align-self:flex-start;background:linear-gradient(135deg,rgba(124,58,237,.92),rgba(37,99,235,.88));padding:12px 14px;border-radius:18px 18px 18px 6px;line-height:1.45;white-space:pre-wrap;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .me{align-self:flex-end;background:linear-gradient(135deg,#db2777,#7c3aed);border-radius:18px 18px 6px 18px}
 .msg img{width:100%;border-radius:12px}
 .chips{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
-.chips button{flex:none;background:rgba(0,0,0,.35);color:#fff;border:1px solid #a855f7;padding:9px 12px;border-radius:18px}
+.chips button{flex:none;background:rgba(255,255,255,.1);color:#fff;border:1px solid #a855f7;padding:9px 12px;border-radius:18px}
 #panel{display:none;margin:0 12px 8px;background:rgba(0,0,0,.55);padding:12px;border-radius:18px;font-size:27px;line-height:1.7}
-#panel span{cursor:pointer}
-.menu{display:none;gap:8px;padding:0 12px 8px}
-.menu button{flex:1;background:rgba(0,0,0,.4);color:#fff;border:1px solid #a855f7;padding:12px;border-radius:15px}
+#panel span{cursor:pointer}.menu{display:none;gap:8px;padding:0 12px 8px}
+.menu button{flex:1;background:rgba(255,255,255,.1);color:#fff;border:1px solid #a855f7;padding:12px;border-radius:15px}
 #status{flex:none;text-align:center;height:20px;color:#e9d5ff;font-size:14px}
-.composer{flex:none;display:flex;align-items:center;gap:6px;margin:0 10px 12px;padding:7px;background:#fff;border-radius:30px}
+.composer{flex:none;display:flex;align-items:center;gap:6px;margin:0 10px 12px;padding:7px;background:rgba(255,255,255,.97);border-radius:30px;box-shadow:0 10px 35px rgba(168,85,247,.45)}
 .composer input{flex:1;min-width:0;border:0;outline:0;font-size:16px;padding:10px 2px}
 .small{width:38px;height:38px;flex:none;border-radius:50%;border:0;background:#ede9fe;font-size:18px}
 #send{background:#7c3aed;color:#fff}
-#mic{width:50px;height:50px;flex:none;border-radius:50%;border:0;color:#fff;font-size:22px;background:radial-gradient(circle at 35% 30%,#fff,#c084fc 25%,#7c3aed 55%,#2563eb);box-shadow:0 0 20px #a855f7;animation:pulse 1.6s infinite}
+#mic{width:50px;height:50px;flex:none;border-radius:50%;border:0;color:#fff;font-size:22px;background:radial-gradient(circle at 35% 30%,#fff,#c084fc 25%,#7c3aed 55%,#2563eb);box-shadow:0 0 22px #a855f7;animation:pulse 1.6s infinite}
 #mic.on{background:radial-gradient(circle at 35% 30%,#fff,#fda4af,#e11d48)}
 @keyframes pulse{50%{transform:scale(1.07)}}</style></head>
 <body>
 <header><button class="icon">☰</button><div class="logo">✨ SkyNovex AI</div>
 <button class="icon" onclick="location.reload()">＋</button></header>
+<div class="hero"><div class="orb">✨</div><b>Siva</b><p>Your smart AI • Founder Kefas Haruna</p></div>
 <div class="voices"><button onclick="setV('female')">🇺🇸 Female</button>
 <button onclick="setV('male')">🇺🇸 Male</button><button onclick="setV('robot')">🤖 Robot</button></div>
 <main id="chat"></main>
 <div class="chips"><button onclick="quick('Tell me history about Nigeria')">🇳🇬 Nigeria</button>
 <button onclick="quick('Picture of a lion king')">🎨 Picture</button>
 <button onclick="quick('Name the 7 continents')">🌍 Continents</button>
-<button onclick="quick('What is on Mars?')">🚀 Mars</button></div>
+<button onclick="quick('Who is your founder?')">👑 Founder</button></div>
 <div id="panel"></div>
 <div class="menu" id="menu"><button onclick="quick('Picture of beautiful space')">🖼️ Picture</button>
 <button onclick="add('🎬 Video is coming soon Founder')">🎬 Video</button>
@@ -46,7 +51,10 @@ header{height:60px;flex:none;display:flex;align-items:center;justify-content:spa
 <button class="small" id="send" onclick="send()">➤</button>
 <button id="mic" onclick="listen()">🎤</button></div>
 <script>let mode='female',cache={};
-let know={obo:'OBO is Davido, famous Nigerian singer. OBO means Omo Baba Olowo.',
+let know={founder:'My Founder and owner is Kefas Haruna, Founder of SkyNovex AI.',
+owner:'My owner is Kefas Haruna, Founder of SkyNovex AI.',
+created:'I was created for SkyNovex AI by Founder Kefas Haruna.',
+obo:'OBO is Davido, famous Nigerian singer. OBO means Omo Baba Olowo.',
 christmas:'Christmas is a Christian celebration of the birth of Jesus Christ on December 25.',
 continent:'The 7 continents are Africa, Asia, Europe, North America, South America, Australia, and Antarctica.',
 space:'Space is outside Earth, with stars, planets, the Moon, Sun, and galaxies.'};
@@ -74,7 +82,7 @@ return 'I am sorry Founder Kefas 🙏 Please forgive me. I will try better. Tell
 for(let k in know)if(low.includes(k))return know[k];
 if(low.includes('my name'))return 'Your name is Kefas Haruna, Founder of SkyNovex AI.';
 if(cache[t])return cache[t];
-let p='You are Siva, SkyNovex AI, smart, kind and polite. User is Founder Kefas Haruna. You know whole world. If user is rude, apologize politely, stay calm. Simple easy English. No stars. If list, numbered list. If history, 5 short sentences. Else 2 short sentences. Question: '+t;
+let p='You are Siva, SkyNovex AI. Founder and owner is Kefas Haruna. Smart, kind, polite. You know whole world. If user is rude, apologize politely, stay calm. Simple easy English. No stars. If list, numbered list. If history, 5 short sentences. Else 2 short sentences. Question: '+t;
 for(let i=0;i<4;i++){box.textContent='🧠 Siva is thinking... '+(i+1);
 try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(p));
 let a=(await r.text()).replace(/[*#]/g,'');if(a&&!/Free limit|rate limit/i.test(a)){cache[t]=a;return a}}catch(e){}
