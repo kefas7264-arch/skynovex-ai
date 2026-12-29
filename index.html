@@ -1,55 +1,10 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkyNovex AI</title>
+AI</title>
 <style>
 body{margin:0;font-family:Arial;background:#0b0f2a;color:white;text-align:center}
 h1{margin:20px 0 5px;font-size:42px}
-p{color:#b9c2ff}
 #chat{max-width:600px;margin:15px auto;padding:10px;text-align:left}
 .msg{background:#1a2150;padding:12px;border-radius:14px;margin:10px 0;line-height:1.5}
-.me{background:#6d28ff}
-.msg img{width:100%;border-radius:12px;margin-top:8px}
-#bar{position:fixed;bottom:0;left:0;right:0;background:#0b0f2a;padding:12px;display:flex;gap:8px;max-width:620px;margin:auto}
-input{flex:1;padding:14px;border-radius:25px;border:none;font-size:16px}
-button{padding:14px 20px;border:none;border-radius:25px;background:#6d28ff;color:white;font-size:16px}
-</style>
-</head>
-<body>
-<h1>✨ SkyNovex</h1>
-<p>Your AI assistant Siva is ready. Ask for a picture!</p>
-<div id="chat">
-<div class="msg"><b>Siva:</b> Hello Founder! Try: picture of a happy family</div>
-</div>
-<div style="height:90px"></div>
-<div id="bar">
-<input id="text" placeholder="Ask Siva anything...">
-<button onclick="send()">Send</button>
-</div>
-<script>
-function speak(words){
-speechSynthesis.cancel();
-let voice=new SpeechSynthesisUtterance(words);
-voice.lang="en-US";
-voice.rate=1;
-voice.pitch=1.1;
-speechSynthesis.speak(voice);
-}
-function add(who,html,me){
-let d=document.createElement("div");
-d.className="msg"+(me?" me":"");
-d.innerHTML="<b>"+who+":</b> "+html;
-document.getElementById("chat").appendChild(d);
-window.scrollTo(0,document.body.scrollHeight);
-if(who==="Siva"){
-speak(html.replace(/<[^>]*>/g,""));
-}
-}
-function send(){
-let t=document.getElementById("text").value.trim();
-if(!t)return;
-document.getElementById("text").value="";
+.="";
 add("You",t,true);
 let low=t.toLowerCase();
 if(low.includes("picture")||low.includes("image")||low.includes("draw")||low.includes("photo")||low.includes("pic")){
