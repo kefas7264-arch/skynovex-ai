@@ -1,117 +1,190 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyNovex</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>body{margin:0;font-family:Arial;background:#070b16;color:#fff;padding-bottom:90px}header,nav{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#090d1a}nav{position:fixed;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;border-top:1px solid #22304d;padding:8px}nav button{background:none;font-size:11px;line-height:1.5}.logo{font-size:24px;font-weight:900}.logo span{color:#38bdf8}button{border:0;border-radius:999px;padding:11px 15px;font-weight:800;background:#182238;color:#fff}.send{background:linear-gradient(135deg,#8b5cf6,#2563eb)}.card{background:#151f35;margin:14px;padding:16px;border-radius:22px;line-height:1.6}.sub{color:#9fb0ca}input,textarea{width:100%;box-sizing:border-box;padding:14px;margin:7px 0;border-radius:16px;border:1px solid #33415f;background:#0b1222;color:#fff}.box{display:flex;gap:7px}.box input{flex:1}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 14px 14px}.grid button{border-radius:18px;padding:16px 4px;font-size:11px}.group{margin:18px 14px 8px;font-size:18px;font-weight:900}.chips{display:flex;gap:8px;overflow:auto;padding:0 14px}.chips button{white-space:nowrap}.postImg{min-height:150px;border-radius:20px;margin:12px 0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;background:linear-gradient(135deg,#7c3aed,#06b6d4)}.actions{display:flex;gap:8px}.actions button{flex:1}.comment{background:#0b1222;padding:10px;border-radius:14px;margin:7px 0}#page,#authScreen{display:none}#authScreen{text-align:center;padding:30px 16px}.slogo{width:90px;height:90px;margin:auto;border-radius:28px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:900;object-fit:cover}.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#8b5cf6,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900}.person{display:flex;gap:12px;align-items:center}.msg{max-width:85%;padding:13px 16px;border-radius:20px;margin:10px 14px;background:#182238;white-space:pre-wrap}.me{background:linear-gradient(135deg,#7c3aed,#2563eb);margin-left:auto}.sos{width:180px;height:180px;border-radius:50%;background:#dc2626;font-size:40px;border:10px solid #fca5a5}</style></head><body>
-<div id="authScreen"><div class="slogo">S</div><h1>SkyNovex</h1><p class="sub">One app for social, money, learning, faith and safety</p><div id="authHome"><button class="send" style="width:100%;margin:7px 0" onclick="showAuth('signup')">Create Account with Email</button><button style="width:100%;margin:7px 0" onclick="showAuth('login')">Login with Email</button><button style="width:100%" onclick="loginWith('Guest','guest')">Continue as Guest</button></div><div id="authForm" style="display:none"><h3 id="authTitle"></h3><input id="authName" placeholder="Your name"><input id="authValue" placeholder="Email"><input id="authPass" type="password" placeholder="Password"><button class="send" style="width:100%" onclick="submitAuth()">Continue</button><p><button onclick="backAuth()">Back</button></p><p class="sub" id="authMsg"></p></div></div>
-<div id="app"><header><button onclick="openFeature('Menu')">☰</button><div class="logo">Sky<span>Novex</span></div><button onclick="openFeature('SkySOS')">SOS</button></header>
-<main id="home"><div class="card" style="text-align:center"><div class="slogo">S</div><h1>I'm Siva</h1><p class="sub" id="userLine"></p><button class="send" onclick="openFeature('SkyFeed')">SkyFeed</button> <button onclick="openFeature('SkyFriends')">Find People</button> <button onclick="openFeature('Menu')">All Features</button></div>
-<div class="chips"><button onclick="openFeature('SkyFriends')">👥 People</button><button onclick="openFeature('SkyMarket')">💰 Money</button><button onclick="openFeature('SkySchool')">📚 Learning</button><button onclick="openFeature('SkyChurch')">⛪ Faith</button><button onclick="openFeature('SkyScamShield')">🛡 Safety</button><button onclick="openFeature('SkyMusic')">🎵 Fun</button></div>
-<div class="card"><b>Ask Siva quickly</b><p><button onclick="ask('Give me a business idea in Nigeria')">Business idea</button> <button onclick="ask('Teach me something today')">Learn</button> <button onclick="ask('Give me a prayer for today')">Prayer</button></p></div>
-<div id="chat"></div><div class="card"><div class="box"><input id="inp" placeholder="Message Siva..."><button class="send" onclick="ask(el('inp').value);el('inp').value=''">Send</button></div></div></main>
-<div id="page"><header><button onclick="closePage()">← Back</button><b id="pageTitle"></b><span style="width:70px"></span></header><div id="pageBody"></div></div>
-<nav><button onclick="openFeature('SkyFeed')">🏠<br>Feed</button><button onclick="openFeature('SkyShorts')">🎬<br>Shorts</button><button onclick="closePage()">✦<br>Siva</button><button onclick="openFeature('SkyChat')">💬<br>Chat</button><button onclick="openFeature('SkyProfile')">👤<br>Profile</button></nav></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyNovex AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#070b18;color:#fff;height:100dvh;display:flex;overflow:hidden}
+#side{width:260px;background:#0d1430;padding:16px;display:flex;flex-direction:column;gap:10px}
+#side h2{font-size:22px}
+#newBtn,.mode,.hist{width:100%;padding:12px;border:0;border-radius:12px;background:#1a2447;color:#fff;text-align:left}
+#newBtn{background:#3b6cff;font-weight:bold;text-align:center}
+.mode.active{background:#3b6cff}
+#history{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.hist{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{padding:14px;text-align:center;background:#0d1430;border-bottom:1px solid #26335f}
+header p{color:#9fb0ff;font-size:13px}
+#menu{display:none;float:left;background:none;border:0;color:#fff;font-size:24px}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:13px 15px;border-radius:18px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.bot{background:#1a2447;align-self:flex-start;border-bottom-left-radius:5px}
+.user{background:#3b6cff;align-self:flex-end;border-bottom-right-radius:5px}
+.msg img{max-width:220px;border-radius:12px;display:block;margin-bottom:8px}
+.tools{margin-top:8px;display:flex;gap:6px}
+.tools button{background:#0d1430;color:#fff;border:1px solid #33427a;border-radius:16px;padding:5px 9px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#070b18}
+.chip{background:#1a2447;color:#fff;border:1px solid #33427a;padding:9px 13px;border-radius:20px;white-space:nowrap}
+#bar{display:flex;gap:7px;padding:11px;background:#0d1430;align-items:center}
+#chatIn{flex:1;min-width:0;padding:14px;border:0;border-radius:24px;font-size:16px;outline:none}
+.icon{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:50%;background:#1a2447;color:#fff;font-size:19px}
+#sendBtn{background:#3b6cff}
+@media(max-width:700px){
+#side{position:fixed;z-index:20;height:100%;left:-270px;transition:.25s}
+#side.open{left:0;box-shadow:0 0 40px #000}
+#menu{display:block}
+}
+</style>
+</head>
+<body>
+
+<aside id="side">
+<h2>✨ SkyNovex</h2>
+<button id="newBtn" onclick="newChat()">+ New Chat</button>
+<button class="mode active" onclick="setMode('General',this)">💬 General</button>
+<button class="mode" onclick="setMode('Business',this)">💼 Business</button>
+<button class="mode" onclick="setMode('English',this)">📚 English Teacher</button>
+<button class="mode" onclick="setMode('Motivation',this)">🔥 Motivation</button>
+<button class="mode" onclick="setMode('Code',this)">💻 Coding Help</button>
+<p style="color:#9fb0ff;font-size:13px">History</p>
+<div id="history"></div>
+<button class="mode" onclick="clearHistory()">🗑 Clear History</button>
+</aside>
+
+<main>
+<header>
+<button id="menu" onclick="toggleSide()">☰</button>
+<h1>SkyNovex AI</h1>
+<p id="modeText">General Mode • v2.0</p>
+</header>
+
+<div id="chat"></div>
+
+<div class="chips">
+<button class="chip" onclick="quick('Give me a business idea with small money')">💡 Business idea</button>
+<button class="chip" onclick="quick('Teach me English today')">📚 English lesson</button>
+<button class="chip" onclick="quick('Motivate me')">🔥 Motivate me</button>
+<button class="chip" onclick="quick('Calculate 2500 * 4 + 1500')">🧮 Calculate</button>
+<button class="chip" onclick="quick('Write a WhatsApp advert for my business')">📣 Write advert</button>
+</div>
+
+<div id="bar">
+<label class="icon" style="display:grid;place-items:center">🖼
+<input id="imgIn" type="file" accept="image/*" hidden>
+</label>
+<button class="icon" onclick="voice()">🎤</button>
+<input id="chatIn" placeholder="Message SkyNovex..." autocomplete="off">
+<button class="icon" id="sendBtn" onclick="send()">➤</button>
+</div>
+</main>
+
 <script>
-function el(i){return document.getElementById(i)} function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-var sb=null; try{sb=supabase.createClient('https://ajxthstsfxwookimnjrm.supabase.co','sb_publishable_ZEpVIZQ5s6pnH0iCr4s1Aw_rSbTzR7v')}catch(e){sb=null}
-var authType='signup',sbUser=null,realPosts=[],people=[],peopleError='',chatPerson=null,currentUser=null; try{currentUser=JSON.parse(localStorage.getItem('skyUser')||'null')}catch(e){}
-function myEmail(){if(sbUser&&sbUser.email)return sbUser.email;if(currentUser&&currentUser.value)return currentUser.value;if(currentUser&&currentUser.name&&currentUser.name.indexOf('@')>-1)return currentUser.name;return ''}
-function myName(){if(myEmail()=='kefas7264@gmail.com')return 'Kefas';if(currentUser&&currentUser.name&&currentUser.name!='Guest'&&currentUser.name.indexOf('@')<0)return currentUser.name;if(myEmail())return myEmail().split('@')[0];return 'SkyNovex User'}
-function myAvatar(){return localStorage.getItem('skyAvatar')||''}
-function avatarHtml(name,url,big){if(url)return '<img class="'+(big?'slogo':'avatar')+'" src="'+esc(url)+'">';return '<div class="'+(big?'slogo':'avatar')+'">'+esc((name||'S').charAt(0).toUpperCase())+'</div>'}
-function updateUI(){el('authScreen').style.display=currentUser?'none':'block';el('app').style.display=currentUser?'block':'none';el('userLine').textContent=currentUser?'Hello '+myName()+' • '+currentUser.type:''}
-function loginWith(n,t,v){currentUser={name:n,type:t,value:v||''};localStorage.setItem('skyUser',JSON.stringify(currentUser));updateUI();saveProfile()}
-async function saveProfile(){if(!sb||!sbUser)return;var data={id:sbUser.id,name:myName(),email:myEmail(),avatar_url:myAvatar()};var r=await sb.from('profiles').select('id').eq('id',sbUser.id);if(r.data&&r.data.length)await sb.from('profiles').update(data).eq('id',sbUser.id);else await sb.from('profiles').insert(data)}
-async function logout(){try{if(sb)await sb.auth.signOut()}catch(e){} sbUser=null;currentUser=null;localStorage.removeItem('skyUser');closePage();updateUI()}
-if(sb){sb.auth.getSession().then(function(r){if(r.data&&r.data.session){sbUser=r.data.session.user;if(!currentUser)loginWith(myName(),'email',sbUser.email);updateUI();saveProfile()}})}
-function showAuth(t){authType=t;el('authHome').style.display='none';el('authForm').style.display='block';el('authTitle').textContent=t=='login'?'Login':'Create Account';el('authName').style.display=t=='login'?'none':'block'}
-function backAuth(){el('authHome').style.display='block';el('authForm').style.display='none'}
-async function submitAuth(){if(!sb)return el('authMsg').textContent='Supabase not loaded, refresh';var email=el('authValue').value.trim(),pass=el('authPass').value,name=el('authName').value.trim()||email.split('@')[0];el('authMsg').textContent='Please wait...';
-if(authType=='signup'){var r=await sb.auth.signUp({email:email,password:pass});if(r.error)return el('authMsg').textContent=r.error.message;sbUser=r.data.user;loginWith(name,'email',email)}
-else{var r2=await sb.auth.signInWithPassword({email:email,password:pass});if(r2.error)return el('authMsg').textContent=r2.error.message;sbUser=r2.data.user;loginWith(name,'email',email)}}
-var groups=[['👥 Social','SkyFeed SkyShorts SkyChat SkyProfile SkyFriends SkyGroups SkyPages SkyStory SkyLive SkyCall'],['💰 Money & Business','SkyPremium SkyMarket SkyShop SkyMoney SkyJobs SkyBusiness SkyCreator SkyWallet SkyBank'],['📚 Learning','SkySchool SkyNews SkySearch SkyTranslate SkyAI'],['⛪ Faith & Family','SkyChurch SkyBible SkyPrayer SkyFamily SkyEvents SkyBirthday SkyWedding SkyLove'],['🛡 Safety & Health','SkySOS SkyScamShield SkyTruth SkyHealth SkyWeather SkyMaps SkyTravel SkyFood'],['🎵 Entertainment','SkyMusic SkyMovies SkySports SkyGames']];
-var features=[];groups.forEach(function(g){features=features.concat(g[1].split(' '))});
-function closePage(){el('page').style.display='none';el('home').style.display='block';window.scrollTo(0,0)}
-function openFeature(a){el('pageTitle').textContent=a;el('home').style.display='none';el('page').style.display='block';window.scrollTo(0,0);
-if(a=='Menu'){var h='<div class="card"><div class="person">'+avatarHtml(myName(),myAvatar())+'<div><b>'+esc(myName())+'</b><br><span class="sub">'+esc(myEmail())+'</span></div></div><p><button onclick="openFeature(\'SkyProfile\')">Profile</button> <button onclick="openFeature(\'SkyFriends\')">Find People</button> <button onclick="logout()">Logout</button></p><div class="box"><input id="q" placeholder="Search feature or person"><button class="send" onclick="searchF()">Search</button></div></div><div id="results"></div>';
-groups.forEach(function(g){h+='<div class="group">'+g[0]+'</div><div class="grid">'+g[1].split(' ').map(function(f){return '<button onclick="openFeature(\''+f+'\')">'+f+'</button>'}).join('')+'</div>'});el('pageBody').innerHTML=h}
-else if(a=='SkyFeed')renderFeed();
-else if(a=='SkyFriends'||a=='SkyCall')renderPeople();
-else if(a=='SkyProfile')renderProfile();
-else if(a=='SkyPremium')renderPremium();
-else if(a=='SkySOS')el('pageBody').innerHTML='<div class="card" style="text-align:center"><button class="sos" onclick="shareLoc()">SOS</button><p><a href="tel:112" style="color:#fff">Call 112</a></p></div>';
-else if(a=='SkyShorts')el('pageBody').innerHTML='<div class="card"><div class="postImg" style="min-height:70vh;background:linear-gradient(160deg,#4c1d95,#db2777)">SkyNovex Launch</div></div>';
-else if(a=='SkyChat')renderChatList();
-else if(a=='SkyScamShield'||a=='SkyTruth')el('pageBody').innerHTML='<div class="card"><h2>'+a+'</h2><textarea id="simpleIn" placeholder="Paste message"></textarea><button class="send" onclick="checkScam()">Check</button><p id="res"></p></div>';
-else el('pageBody').innerHTML='<div class="card"><div class="postImg">'+a+'</div><button class="send" onclick="closePage();ask(\'Help me use '+a+'\')">Ask Siva</button> <button onclick="openFeature(\'Menu\')">All Features</button></div>'}
-function renderProfile(){el('pageBody').innerHTML='<div class="card" style="text-align:center">'+avatarHtml(myName(),myAvatar(),1)+'<h2>'+esc(myName())+'</h2><p class="sub">'+esc(myEmail())+'</p><label class="send" style="display:block;padding:13px;border-radius:999px;font-weight:900">📷 Change Profile Picture<input type="file" accept="image/*" style="display:none" onchange="setAvatar(this)"></label><p><button class="send" onclick="openFeature(\'SkyFeed\')">Post</button> <button onclick="openFeature(\'SkyFriends\')">Find People</button> <button onclick="logout()">Logout</button></p><button onclick="shareProfile()">Share My Profile Link</button></div>';saveProfile()}
-function setAvatar(input){var f=input.files[0];if(!f)return;var r=new FileReader();r.onload=async function(){localStorage.setItem('skyAvatar',r.result);await saveProfile();renderProfile();alert('Profile picture saved')};r.readAsDataURL(f)}
-function shareProfile(){var t='Find me on SkyNovex: search '+myName()+' https://kefas7264-arch.github.io/skynovex-ai/';if(navigator.share)navigator.share({text:t});else alert(t)}
-async function loadPeople(){await saveProfile();if(!sb)return[];var r=await sb.from('profiles').select('*').limit(100);peopleError=r.error?r.error.message:'';people=r.data||[];return people}
-function personCard(p){return '<div class="card"><div class="person">'+avatarHtml(p.name,p.avatar_url)+'<div style="flex:1"><b>'+esc(p.name||'SkyNovex User')+'</b><br><span class="sub">'+esc(p.email||'')+'</span></div></div><p class="actions"><button class="send" onclick="openPerson(\''+p.id+'\')">Profile</button><button onclick="startChat(\''+p.id+'\')">💬 Chat</button><button onclick="callPerson(\''+p.id+'\',\'voice\')">📞 Voice</button><button onclick="callPerson(\''+p.id+'\',\'video\')">🎥 Video</button></p></div>'}
-async function renderPeople(){el('pageBody').innerHTML='<div class="card"><b>Find People</b><div class="box"><input id="peopleQ" placeholder="Search name or email" oninput="filterPeople()"><button class="send" onclick="filterPeople()">Search</button></div></div><div id="peopleList">Loading...</div>';await loadPeople();filterPeople()}
-function filterPeople(){var q=(el('peopleQ')?el('peopleQ').value:'').toLowerCase();var list=people.filter(function(p){return ((p.name||'')+' '+(p.email||'')).toLowerCase().indexOf(q)>-1});el('peopleList').innerHTML=(peopleError?'<div class="card">'+esc(peopleError)+'</div>':'')+(list.length?list.map(personCard).join(''):'<div class="card">No person found yet.</div>')}
-async function openPerson(id){if(!people.length)await loadPeople();var p=null;people.forEach(function(x){if(String(x.id)==String(id))p=x});if(!p)return;el('pageTitle').textContent=p.name;el('pageBody').innerHTML='<div class="card" style="text-align:center">'+avatarHtml(p.name,p.avatar_url,1)+'<h2>'+esc(p.name)+'</h2><p class="sub">'+esc(p.email||'')+'</p><p class="actions"><button class="send" onclick="startChat(\''+p.id+'\')">💬 Chat</button><button onclick="callPerson(\''+p.id+'\',\'voice\')">📞 Voice</button><button onclick="callPerson(\''+p.id+'\',\'video\')">🎥 Video</button></p></div>'}
-async function renderChatList(){el('pageBody').innerHTML='<div class="card" onclick="closePage();ask(\'Hello Siva\')"><b>✦ Siva AI</b><p class="sub">Tap to chat</p></div><div class="card"><div class="box"><input id="peopleQ" placeholder="Search name or email" oninput="filterPeople()"></div></div><div id="peopleList">Loading people...</div>';await loadPeople();filterPeople()}
-async function startChat(id){if(!sbUser)return alert('Login with email first');if(!people.length)await loadPeople();chatPerson=null;people.forEach(function(x){if(String(x.id)==String(id))chatPerson=x});if(!chatPerson)return;el('pageTitle').textContent=chatPerson.name;el('home').style.display='none';el('page').style.display='block';
-el('pageBody').innerHTML='<div class="card"><div class="person">'+avatarHtml(chatPerson.name,chatPerson.avatar_url)+'<b>'+esc(chatPerson.name)+'</b></div><p class="actions"><button onclick="callPerson(\''+chatPerson.id+'\',\'voice\')">📞 Voice</button><button onclick="callPerson(\''+chatPerson.id+'\',\'video\')">🎥 Video</button><button onclick="loadChat()">↻ Refresh</button></p></div><div id="chatBox">Loading...</div><div class="card"><div class="box"><input id="chatIn" placeholder="Message..."><button class="send" onclick="sendChat()">Send</button></div></div>';loadChat()}
-async function loadChat(){if(!chatPerson||!sbUser)return;var r=await sb.from('messages').select('*').order('created_at',{ascending:true}).limit(200);var list=(r.data||[]).filter(function(m){return (m.sender_id==sbUser.id&&m.receiver_id==chatPerson.id)||(m.sender_id==chatPerson.id&&m.receiver_id==sbUser.id)});
-el('chatBox').innerHTML=list.length?list.map(function(m){return '<div class="msg '+(m.sender_id==sbUser.id?'me':'')+'"><b>'+esc(m.sender_name)+'</b><br>'+esc(m.text)+'</div>'}).join(''):'<div class="card">No messages yet. Say hello.</div>'}
-async fun<script>
-// SkyNovex v1.45 - Categories, all working
-let S=JSON.parse(localStorage.sky||'{"bal":5000,"com":0,"chat":[],"posts":[],"products":[],"prayers":[],"hist":[]}');
-let save=()=>localStorage.sky=JSON.stringify(S);
-let btn=document.createElement('button');btn.textContent='☰ Sky';btn.style.cssText='position:fixed;right:14px;bottom:86px;z-index:9999;background:#7c3aed;color:#fff;border:0;border-radius:24px;padding:12px 18px;font-weight:bold';
-document.body.appendChild(btn);
-btn.onclick=()=>{
-let d=document.getElementById('sky45');if(d){d.remove();return}
-d=document.createElement('div');d.id='sky45';d.style.cssText='position:fixed;inset:0;background:#0f0f1a;color:#fff;z-index:10000;padding:16px;overflow:auto;font-family:sans-serif';
-let cats=[['🎬','SkyCreate'],['💬','SkyConnect'],['📚','SkyLearn'],['🛒','SkyMarket'],['👛','SkyWallet'],['👥','SkyCommunity'],['⛪','SkyFaith'],['📶','SkyData']];
-d.innerHTML='<button id="x" style="float:right;padding:8px 14px">✕ Close</button><h2>SkyNovex</h2><div id="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+cats.map(c=>`<button data-c="${c[1]}" style="padding:22px 8px;border-radius:16px;border:0;background:#1e1e35;color:#fff;font-size:17px">${c[0]}<br>${c[1]}</button>`).join('')+'</div><div id="view" style="margin-top:16px"></div>';
-document.body.appendChild(d);
-d.querySelector('#x').onclick=()=>d.remove();
-let v=d.querySelector('#view');
-let inp='style="width:92%;padding:11px;margin:6px 0;border-radius:10px;border:0"';
-let act='style="background:#7c3aed;color:#fff;padding:12px 18px;border:0;border-radius:12px;margin:8px 0"';
-d.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
-let c=b.dataset.c;
-if(c=='SkyCreate'){v.innerHTML=`<h3>🎬 SkyCreate</h3><input type=file id=f accept="image/*,video/*"><br><img id=im style="max-width:100%;border-radius:12px"><video id=vd controls style="max-width:100%"></video><input id=t placeholder="Text on photo" ${inp}><select id=fl ${inp}><option value=none>Normal</option><option value="grayscale(1)">Black & White</option><option value="sepia(1)">Sepia</option><option value="saturate(2)">Vivid</option></select><button id=dl ${act}>Download Photo</button><canvas id=cv style="display:none"></canvas>`;
-let im=v.querySelector('#im');v.querySelector('#f').onchange=e=>{let f=e.target.files[0],u=URL.createObjectURL(f);if(f.type.startsWith('video'))v.querySelector('#vd').src=u;else im.src=u};
-v.querySelector('#fl').onchange=e=>im.style.filter=e.target.value;
-v.querySelector('#dl').onclick=()=>{let cv=v.querySelector('#cv'),x=cv.getContext('2d');cv.width=im.naturalWidth;cv.height=im.naturalHeight;x.filter=v.querySelector('#fl').value;x.drawImage(im,0,0);x.filter='none';x.font='bold '+(cv.width/14)+'px sans-serif';x.fillStyle='#fff';x.fillText(v.querySelector('#t').value,30,cv.height-40);let a=document.createElement('a');a.download='skycreate.png';a.href=cv.toDataURL();a.click()}}
-if(c=='SkyConnect'){let show=()=>v.innerHTML=`<h3>💬 SkyConnect</h3>`+S.chat.map(m=>`<p style="background:#1e1e35;padding:10px;border-radius:12px">${m}</p>`).join('')+`<input id=m placeholder="Type message" ${inp}><button id=s ${act}>Send</button>`;
-show();v.querySelector('#s').onclick=()=>{let m=v.querySelector('#m').value;if(m){S.chat.push(m);save();b.click()}}}
-if(c=='SkyLearn'){v.innerHTML=`<h3>📚 SkyLearn</h3><p>Quiz: What is 7 x 8?</p><input id=a placeholder="Your answer" ${inp}><button id=s ${act}>Check</button><p id=r></p>`;
-v.querySelector('#s').onclick=()=>v.querySelector('#r').textContent=v.querySelector('#a').value==56?'✅ Correct! Score: 10/10':'❌ Try again'}
-if(c=='SkyMarket'){v.innerHTML=`<h3>🛒 SkyMarket</h3><input id=n placeholder="Product name" ${inp}><input id=p placeholder="Price ₦" type=number ${inp}><button id=s ${act}>Post Product</button>`+S.products.map(p=>`<p style="background:#1e1e35;padding:12px;border-radius:12px">${p}</p>`).join('');
-v.querySelector('#s').onclick=()=>{S.products.unshift(v.querySelector('#n').value+' - ₦'+v.querySelector('#p').value);save();b.click()}}
-if(c=='SkyWallet'){v.innerHTML=`<h3>👛 SkyWallet</h3><h1>₦${S.bal}</h1><p>Commission earned: ₦${S.com}</p><input id=n placeholder="Send to (name)" ${inp}><input id=a placeholder="Amount ₦" type=number ${inp}><button id=s ${act}>Send Money</button>`+S.hist.map(h=>`<p>${h}</p>`).join('');
-v.querySelector('#s').onclick=()=>{let a=+v.querySelector('#a').value;if(a>0&&a<=S.bal){S.bal-=a;S.hist.unshift('Sent ₦'+a+' to '+v.querySelector('#n').value);save();b.click()}else alert('Check amount / balance')}}
-if(c=='SkyCommunity'){v.innerHTML=`<h3>👥 SkyCommunity</h3><input id=p placeholder="Write a post" ${inp}><button id=s ${act}>Post</button>`+S.posts.map((p,i)=>`<div style="background:#1e1e35;padding:12px;border-radius:12px;margin:8px 0">${p}<br><button data-l="${i}">❤️ Like</button></div>`).join('');
-v.querySelector('#s').onclick=()=>{S.posts.unshift(v.querySelector('#p').value);save();b.click()};
-v.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>{S.posts[x.dataset.l]+=' ❤️';save();b.click()})}
-if(c=='SkyFaith'){let verses=['I can do all things through Christ. Philippians 4:13','The Lord is my shepherd. Psalm 23:1','Be strong and courageous. Joshua 1:9'];
-v.innerHTML=`<h3>⛪ SkyFaith</h3><p style="background:#1e1e35;padding:14px;border-radius:12px">${verses[new Date().getDate()%3]}</p><input id=p placeholder="Add prayer request" ${inp}><button id=s ${act}>Add Prayer</button>`+S.prayers.map(p=>`<p>🙏 ${p}</p>`).join('');
-v.querySelector('#s').onclick=()=>{S.prayers.unshift(v.querySelector('#p').value);save();b.click()}}
-if(c=='SkyData'){v.innerHTML=`<h3>📶 SkyData - Sell & Earn</h3><p>Wallet: ₦${S.bal} | Commission: ₦${S.com}</p><select id=net ${inp}><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select><input id=ph placeholder="Customer phone number" ${inp}><select id=pl ${inp}><option value="500">1GB - ₦500</option><option value="1000">2GB - ₦1000</option><option value="2000">5GB - ₦2000</option></select><button id=s ${act}>Sell Data</button>`;
-v.querySelector('#s').onclick=()=>{let a=+v.querySelector('#pl').value;if(a>S.bal)return alert('Low wallet balance');let com=Math.round(a*0.05);S.bal=S.bal-a+com;S.com+=com;S.hist.unshift('Sold '+v.querySelector('#net').value+' data ₦'+a+' to '+v.querySelector('#ph').value+', commission ₦'+com);save();alert('✅ Sold! You earned ₦'+com+' commission');b.click()}}
-})};
-</script>el('chatIn').value.trim();if(!t)return;var r=await sb.from('messages').insert({sender_id:sbUser.id,receiver_id:chatPerson.id,sender_name:myName(),text:t});if(r.error)return alert(r.error.message);el('chatIn').value='';loadChat()}
-function callPerson(id,type){if(!sbUser)return alert('Login with email first');var room='SkyNovex-'+[sbUser.id,id].sort().join('-').slice(0,40);alert((type=='video'?'Video':'Voice')+' call room opening. Tell the person to tap call with you too.');window.open('https://meet.jit.si/'+room,'_blank')}
-function searchF(){var q=el('q').value.toLowerCase();el('results').innerHTML=features.filter(function(f){return f.toLowerCase().indexOf(q)>-1}).map(function(f){return '<div class="card" onclick="openFeature(\''+f+'\')"><b>'+f+'</b></div>'}).join('')+'<div class="card" onclick="openFeature(\'SkyFriends\')"><b>Search people: '+esc(el('q').value)+'</b></div>'}
-function renderPremium(){var plans=[['Free','₦0'],['SkyPlus','₦1,000'],['SkyPro','₦2,500'],['SkyBusiness','₦5,000']];el('pageBody').innerHTML=plans.map(function(p){return '<div class="card"><h2>'+p[0]+'</h2><h1>'+p[1]+'<span class="sub"> / month</span></h1><button class="send" onclick="localStorage.setItem(\'skyPremiumPlan\',\''+p[0]+'\');alert(\'Saved\')">'+(localStorage.getItem('skyPremiumPlan')==p[0]?'Joined ✓':'Join Waitlist')+'</button></div>'}).join('')}
-async function renderFeed(){if(!sb)return el('pageBody').innerHTML='<div class="card">Supabase not loaded, refresh</div>';el('pageBody').innerHTML='<div class="card"><b>Create post</b><p class="sub">Loading...</p></div>';
-var r=await sb.from('posts').select('*').order('created_at',{ascending:false}).limit(30);realPosts=r.data||[];
-el('pageBody').innerHTML='<div class="card"><div class="person">'+avatarHtml(myName(),myAvatar())+'<b>Create post as '+esc(myName())+'</b></div><div class="box"><input id="postText" placeholder="What is on your mind?"><button class="send" onclick="createPost()">Post</button></div><p class="sub">Real posts: '+realPosts.length+'</p></div>'+realPosts.map(function(p){return '<div class="card"><b>'+esc(p.author||'SkyNovex User')+'</b><p>'+esc(p.text||p.content||'')+'</p><div class="postImg">SkyFeed</div><div class="actions"><button onclick="likePost(\''+p.id+'\',this)">❤ '+(p.likes||0)+'</button><button onclick="toggleComments(\''+p.id+'\')">💬 Comments</button><button onclick="sharePost(\''+p.id+'\')">↗ Share</button></div><div id="comments-'+p.id+'" style="display:none"></div></div>'}).join('')}
-async function createPost(){var t=el('postText').value.trim();if(!t)return;if(!sbUser)return alert('Login with email first');var r=await sb.from('posts').insert({user_id:sbUser.id,author:myName(),text:t,content:t,likes:0});if(r.error)return alert(r.error.message);renderFeed()}
-async function likePost(id,btn){var p=null;realPosts.forEach(function(x){if(String(x.id)==String(id))p=x});var n=((p&&p.likes)||0)+1;var r=await sb.from('posts').update({likes:n}).eq('id',id);if(r.error)return alert(r.error.message);if(p)p.likes=n;btn.textContent='❤ '+n}
-function sharePost(id){var p=null;realPosts.forEach(function(x){if(String(x.id)==String(id))p=x});var t=p?(p.text||p.content||'SkyNovex'):'SkyNovex';if(navigator.share)navigator.share({text:t+' - SkyNovex'});else alert(t)}
-async function toggleComments(id){var box=el('comments-'+id);if(box.style.display=='block'){box.style.display='none';return}box.style.display='block';box.innerHTML='Loading...';var r=await sb.from('comments').select('*').eq('post_id',String(id)).order('created_at',{ascending:true});
-box.innerHTML=((r.data||[]).length?(r.data||[]).map(function(c){return '<div class="comment"><b>'+esc(c.author)+'</b><br>'+esc(c.text)+'</div>'}).join(''):'<p class="sub">No comments yet</p>')+'<div class="box"><input id="comment-'+id+'" placeholder="Write comment"><button class="send" onclick="addComment(\''+id+'\')">Send</button></div>'}
-async function addComment(id){var t=el('comment-'+id).value.trim();if(!t)return;if(!sbUser)return alert('Login with email first');var r=await sb.from('comments').insert({post_id:String(id),user_id:sbUser.id,author:myName(),text:t});if(r.error)return alert(r.error.message);el('comments-'+id).style.display='none';toggleComments(id)}
-function shareLoc(){navigator.geolocation.getCurrentPosition(function(p){var m='I need help: https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude;if(navigator.share)navigator.share({text:m});else alert(m)},function(){alert('Allow location')})}
-function checkScam(){var t=el('simpleIn').value.toLowerCase(),s=0;['otp','pin','password','bvn','you won','send money'].forEach(function(w){if(t.indexOf(w)>-1)s+=20});el('res').textContent=(s>=60?'HIGH RISK ':'LOW RISK ')+s+'%. Never share OTP.'}
-function addMsg(t,c){var d=document.createElement('div');d.className='msg '+c;d.textContent=t;el('chat').appendChild(d);window.scrollTo(0,document.body.scrollHeight);return d}
-function cleanAi(t){return String(t||'').replace(/\*\*/g,'').replace(/###/g,'').replace(/##/g,'').trim()}
-async function ask(t){if(!t||!t.trim())return;addMsg(t,'me');var w=addMsg('Siva is thinking...','');var q='You are Siva, SkyNovex AI for Nigeria. Answer short, clear, no markdown stars. If prayer asked, give prayer directly. User: '+t;
-try{var r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(q));var txt=cleanAi(await r.text());if(!txt||txt.indexOf('Rate limit')>-1||txt.indexOf('Anonymous requests')>-1)throw 0;w.textContent=txt.slice(0,900)}
-catch(e){try{var r2=await fetch('https://text.llm7.io/'+encodeURIComponent(q));w.textContent=cleanAi(await r2.text()).slice(0,900)}catch(e2){w.textContent='Network slow. Ask again.'}}}
-updateUI();
-</script></body></html>
+const chat=document.getElementById('chat');
+const input=document.getElementById('chatIn');
+let mode='General';
+let chats=JSON.parse(localStorage.getItem('skynovexChats')||'[]');
+let current=[];
+
+function toggleSide(){document.getElementById('side').classList.toggle('open')}
+function setMode(m,btn){
+ mode=m;
+ document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ document.getElementById('modeText').textContent=m+' Mode • v2.0';
+ toggleSide();
+ add('Mode changed to '+m+'. How can I help you, Founder?','bot');
+}
+function add(text,type,img){
+ const d=document.createElement('div');
+ d.className='msg '+type;
+ if(img){const i=document.createElement('img');i.src=img;d.appendChild(i)}
+ const s=document.createElement('span');s.textContent=text;d.appendChild(s);
+ if(type==='bot'){
+  const t=document.createElement('div');t.className='tools';
+  t.innerHTML='<button onclick="speak(this)">🔊 Listen</button><button onclick="copyMsg(this)">📋 Copy</button>';
+  d.appendChild(t);
+ }
+ chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+ return d;
+}
+function speak(btn){
+ speechSynthesis.cancel();
+ speechSynthesis.speak(new SpeechSynthesisUtterance(btn.closest('.msg').innerText.replace('🔊 Listen','').replace('📋 Copy','')));
+}
+function copyMsg(btn){navigator.clipboard.writeText(btn.closest('.msg').innerText)}
+function save(){
+ if(!current.length)return;
+ chats.unshift(current);chats=chats.slice(0,20);
+ localStorage.setItem('skynovexChats',JSON.stringify(chats));
+ renderHistory();
+}
+function renderHistory(){
+ const h=document.getElementById('history');h.innerHTML='';
+ chats.forEach((c,i)=>{
+  const b=document.createElement('button');b.className='hist';
+  b.textContent=c[0]?.text||'Chat';
+  b.onclick=()=>{chat.innerHTML='';c.forEach(m=>add(m.text,m.type));toggleSide()};
+  h.appendChild(b);
+ });
+}
+function clearHistory(){chats=[];localStorage.removeItem('skynovexChats');renderHistory()}
+function newChat(){save();current=[];chat.innerHTML='';welcome();toggleSide()}
+function welcome(){add('Hello Founder 👋 I am SkyNovex AI.\n\nI can help with business, English, motivation, calculations, writing, coding ideas, and daily questions. What shall we build today?','bot')}
+
+function calculate(q){
+ const m=q.replace(/calculate|what is|=|\?/gi,'').trim();
+ if(/^[0-9+\-*/(). %]+$/.test(m)&&/[+\-*/]/.test(m)){
+  try{return '🧮 Answer: '+m+' = '+Function('return ('+m+')')()}catch(e){}
+ }
+ return null;
+}
+function brain(raw){
+ const q=raw.toLowerCase();
+ const calc=calculate(raw);if(calc)return calc;
+ if(q.includes('your name')||q.includes('who are you'))return 'I am SkyNovex AI, created to help you think, learn, write, and build.';
+ if(q.includes('hello')||q==='hi'||q.includes('good morning'))return 'Hello Founder 👋 Good to see you. What is our mission today?';
+ if(q.includes('business')||mode==='Business')return '💼 Business plan:\n\n1. Choose one problem people pay to solve.\n2. Start with the smallest money possible.\n3. Post your offer daily on WhatsApp Status.\n4. Talk to 10 customers every day.\n5. Save profit and reinvest.\n\nTell me your budget and your area, and I will choose a business for you.';
+ if(q.includes('english')||mode==='English')return '📚 English lesson:\n\n"I am building my future step by step."\n"I will not give up."\n"Please, can you help me?"\n\nNow write one sentence about yourself and I will correct it.';
+ if(q.includes('motivat')||q.includes('give up')||mode==='Motivation')return '🔥 Founder, slow progress is still progress. Do one small thing today. One step today is better than waiting for a perfect tomorrow.';
+ if(q.includes('advert')||q.includes('whatsapp'))return '📣 WhatsApp advert:\n\n🔥 SPECIAL OFFER 🔥\nQuality service at a good price.\nFast reply. Trusted work.\nSend me a message now to order yours today!\n\nTell me what you sell and I will write the exact advert.';
+ if(q.includes('code')||q.includes('website')||mode==='Code')return '💻 Coding help:\nTell me what you want to build, for example: "a calculator", "a login page", or "a business website". I will give you complete code.';
+ if(q.includes('money')||q.includes('rich'))return 'To make money, sell a useful product or service, find customers every day, control spending, and reinvest profit. What skill or product do you have?';
+ if(q.includes('thank'))return 'You are welcome, Founder 🙏 We move step by step.';
+ if(q.includes('time'))return '🕒 The time now is '+new Date().toLocaleTimeString();
+ if(q.includes('date')||q.includes('today'))return '📅 Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ return 'I understand, Founder.\n\nYou said: "'+raw+'"\n\nGive me a little more detail. Is this about business, English, money, coding, or writing? I will help you step by step.';
+}
+function send(img){
+ const text=input.value.trim();
+ if(!text&&!img)return;
+ add(text||'I sent an image','user',img);
+ current.push({text:text||'Image',type:'user'});
+ input.value='';
+ const wait=add('SkyNovex is thinking...','bot');
+ setTimeout(()=>{
+  const ans=img?'I received your image 🖼 Tell me what you want me to do with it: explain it, write a caption, or help you sell the product.':brain(text);
+  wait.querySelector('span').textContent=ans;
+  current.push({text:ans,type:'bot'});
+  chat.scrollTop=chat.scrollHeight;
+ },650);
+}
+function quick(text){input.value=text;send()}
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+
+document.getElementById('imgIn').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ const r=new FileReader();r.onload=()=>send(r.result);r.readAsDataURL(file);
+});
+function voice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert('Voice is not supported in this browser. Try Chrome.');return}
+ const rec=new SR();rec.lang='en-US';
+ rec.onresult=e=>{input.value=e.results[0][0].transcript;send()};
+ rec.start();input.placeholder='Listening... speak now';
+}
+renderHistory();welcome();
+</script>
+</body>
+</html>
