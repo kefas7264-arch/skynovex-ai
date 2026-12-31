@@ -6,29 +6,30 @@
 <title>SkyNovex AI</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#070b18;color:#fff;height:100dvh;display:flex;overflow:hidden}
-#side{width:260px;background:#0d1430;padding:16px;display:flex;flex-direction:column;gap:10px}
-#newBtn,.mode,.hist{width:100%;padding:12px;border:0;border-radius:12px;background:#1a2447;color:#fff;text-align:left}
-#newBtn{background:#3b6cff;font-weight:bold;text-align:center}
+body{background:#050816;color:#fff;height:100dvh;display:flex;overflow:hidden}
+#side{width:260px;background:#0b1230;padding:16px;display:flex;flex-direction:column;gap:10px}
+#newBtn,.mode,.hist{width:100%;padding:12px;border:0;border-radius:12px;background:#17224a;color:#fff;text-align:left}
+#newBtn{background:linear-gradient(90deg,#3b6cff,#9b3bff);font-weight:bold;text-align:center}
 .mode.active{background:#3b6cff}
 #history{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .hist{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 main{flex:1;display:flex;flex-direction:column;min-width:0}
-header{padding:14px;text-align:center;background:#0d1430;border-bottom:1px solid #26335f}
+header{padding:14px;text-align:center;background:#0b1230;border-bottom:1px solid #26335f}
 header p{color:#9fb0ff;font-size:13px}
+.orb{width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7df9ff,#3b6cff 45%,#9b3bff);box-shadow:0 0 28px #3b6cff}
 #menu{display:none;float:left;background:none;border:0;color:#fff;font-size:24px}
 #chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:86%;padding:13px 15px;border-radius:18px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
-.bot{background:#1a2447;align-self:flex-start;border-bottom-left-radius:5px}
-.user{background:#3b6cff;align-self:flex-end;border-bottom-right-radius:5px}
-.msg img{max-width:220px;border-radius:12px;display:block;margin-bottom:8px}
+.msg{max-width:88%;padding:13px 15px;border-radius:18px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.bot{background:#17224a;align-self:flex-start;border-bottom-left-radius:5px}
+.user{background:linear-gradient(135deg,#3b6cff,#7a3bff);align-self:flex-end;border-bottom-right-radius:5px}
+.msg img{max-width:260px;width:100%;border-radius:14px;display:block;margin-bottom:8px}
 .tools{margin-top:8px;display:flex;gap:6px}
-.tools button{background:#0d1430;color:#fff;border:1px solid #33427a;border-radius:16px;padding:5px 9px}
+.tools button{background:#0b1230;color:#fff;border:1px solid #33427a;border-radius:16px;padding:5px 9px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px}
-.chip{background:#1a2447;color:#fff;border:1px solid #33427a;padding:9px 13px;border-radius:20px;white-space:nowrap}
-#bar{display:flex;gap:7px;padding:11px;background:#0d1430;align-items:center}
+.chip{background:#17224a;color:#fff;border:1px solid #33427a;padding:9px 13px;border-radius:20px;white-space:nowrap}
+#bar{display:flex;gap:7px;padding:11px;background:#0b1230;align-items:center}
 #chatIn{flex:1;min-width:0;padding:14px;border:0;border-radius:24px;font-size:16px;outline:none}
-.icon{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:50%;background:#1a2447;color:#fff;font-size:19px}
+.icon{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:50%;background:#17224a;color:#fff;font-size:19px}
 #sendBtn{background:#3b6cff}
 @media(max-width:700px){#side{position:fixed;z-index:20;height:100%;left:-270px;transition:.25s}#side.open{left:0;box-shadow:0 0 40px #000}#menu{display:block}}
 </style>
@@ -47,50 +48,62 @@ header p{color:#9fb0ff;font-size:13px}
 <button class="mode" onclick="clearHistory()">🗑 Clear History</button>
 </aside>
 <main>
-<header><button id="menu" onclick="toggleSide()">☰</button><h1>SkyNovex AI</h1><p id="modeText">General Mode • v2.0</p></header>
+<header><button id="menu" onclick="toggleSide()">☰</button><div class="orb"></div><h1>SkyNovex AI</h1><p id="modeText">General Mode • v3.0 • Real AI Brain</p></header>
 <div id="chat"></div>
 <div class="chips">
-<button class="chip" onclick="quick('Give me a business idea with small money')">💡 Business idea</button>
-<button class="chip" onclick="quick('Teach me English today')">📚 English lesson</button>
-<button class="chip" onclick="quick('Motivate me')">🔥 Motivate me</button>
-<button class="chip" onclick="quick('Calculate 2500 * 4 + 1500')">🧮 Calculate</button>
+<button class="chip" onclick="quick('Give me a powerful business idea with small money in Nigeria')">💡 Business idea</button>
+<button class="chip" onclick="quick('Teach me English today, step by step')">📚 English lesson</button>
+<button class="chip" onclick="quick('Draw a futuristic African city in the sky')">🎨 Draw image</button>
+<button class="chip" onclick="quick('Explain artificial intelligence in simple English')">🧠 Explain AI</button>
 <button class="chip" onclick="quick('Write a WhatsApp advert for my business')">📣 Write advert</button>
 </div>
 <div id="bar">
 <label class="icon" style="display:grid;place-items:center">🖼<input id="imgIn" type="file" accept="image/*" hidden></label>
 <button class="icon" onclick="voice()">🎤</button>
-<input id="chatIn" placeholder="Message SkyNovex..." autocomplete="off">
+<input id="chatIn" placeholder="Ask SkyNovex anything..." autocomplete="off">
 <button class="icon" id="sendBtn" onclick="send()">➤</button>
 </div>
 </main>
 <script>
 const chat=document.getElementById('chat'),input=document.getElementById('chatIn');
-let mode='General',chats=JSON.parse(localStorage.getItem('skynovexChats')||'[]'),current=[];
+let mode='General',chats=JSON.parse(localStorage.getItem('skynovexChats')||'[]'),current=[],memory=[];
 function toggleSide(){document.getElementById('side').classList.toggle('open')}
-function setMode(m,btn){mode=m;document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('modeText').textContent=m+' Mode • v2.0';toggleSide();add('Mode changed to '+m+'. How can I help you, Founder?','bot')}
+function setMode(m,btn){mode=m;document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('modeText').textContent=m+' Mode • v3.0 • Real AI Brain';toggleSide();add('Mode changed to '+m+'. How can I help you, Founder?','bot')}
 function add(text,type,img){const d=document.createElement('div');d.className='msg '+type;if(img){const i=document.createElement('img');i.src=img;d.appendChild(i)}const s=document.createElement('span');s.textContent=text;d.appendChild(s);if(type==='bot'){const t=document.createElement('div');t.className='tools';t.innerHTML='<button onclick="speak(this)">🔊 Listen</button><button onclick="copyMsg(this)">📋 Copy</button>';d.appendChild(t)}chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 function speak(btn){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(btn.closest('.msg').querySelector('span').textContent))}
 function copyMsg(btn){navigator.clipboard.writeText(btn.closest('.msg').querySelector('span').textContent)}
 function save(){if(!current.length)return;chats.unshift(current);chats=chats.slice(0,20);localStorage.setItem('skynovexChats',JSON.stringify(chats));renderHistory()}
 function renderHistory(){const h=document.getElementById('history');h.innerHTML='';chats.forEach(c=>{const b=document.createElement('button');b.className='hist';b.textContent=c[0]?.text||'Chat';b.onclick=()=>{chat.innerHTML='';c.forEach(m=>add(m.text,m.type));toggleSide()};h.appendChild(b)})}
 function clearHistory(){chats=[];localStorage.removeItem('skynovexChats');renderHistory()}
-function newChat(){save();current=[];chat.innerHTML='';welcome();toggleSide()}
-function welcome(){add('Hello Founder 👋 I am SkyNovex AI.\n\nI can help with business, English, motivation, calculations, writing, coding ideas, and daily questions. What shall we build today?','bot')}
-function calculate(q){const m=q.replace(/calculate|what is|=|\?/gi,'').trim();if(/^[0-9+\-*/(). %]+$/.test(m)&&/[+\-*/]/.test(m)){try{return '🧮 Answer: '+m+' = '+Function('return ('+m+')')()}catch(e){}}return null}
-function brain(raw){const q=raw.toLowerCase(),calc=calculate(raw);if(calc)return calc;
-if(q.includes('your name')||q.includes('who are you'))return 'I am SkyNovex AI, created to help you think, learn, write, and build.';
-if(q.includes('hello')||q==='hi'||q.includes('good morning'))return 'Hello Founder 👋 Good to see you. What is our mission today?';
-if(q.includes('business')||mode==='Business')return '💼 Business plan:\n\n1. Choose one problem people pay to solve.\n2. Start with the smallest money possible.\n3. Post your offer daily on WhatsApp Status.\n4. Talk to 10 customers every day.\n5. Save profit and reinvest.\n\nTell me your budget and your area, and I will choose a business for you.';
-if(q.includes('english')||mode==='English')return '📚 English lesson:\n\n"I am building my future step by step."\n"I will not give up."\n"Please, can you help me?"\n\nNow write one sentence about yourself and I will correct it.';
-if(q.includes('motivat')||q.includes('give up')||mode==='Motivation')return '🔥 Founder, slow progress is still progress. Do one small thing today. One step today is better than waiting for a perfect tomorrow.';
-if(q.includes('advert')||q.includes('whatsapp'))return '📣 WhatsApp advert:\n\n🔥 SPECIAL OFFER 🔥\nQuality service at a good price.\nFast reply. Trusted work.\nSend me a message now to order yours today!\n\nTell me what you sell and I will write the exact advert.';
-if(q.includes('code')||q.includes('website')||mode==='Code')return '💻 Coding help:\nTell me what you want to build, for example: "a calculator", "a login page", or "a business website". I will give you complete code.';
-if(q.includes('money')||q.includes('rich'))return 'To make money, sell a useful product or service, find customers every day, control spending, and reinvest profit. What skill or product do you have?';
-if(q.includes('thank'))return 'You are welcome, Founder 🙏 We move step by step.';
-if(q.includes('time'))return '🕒 The time now is '+new Date().toLocaleTimeString();
-if(q.includes('date')||q.includes('today'))return '📅 Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-return 'I understand, Founder.\n\nYou said: "'+raw+'"\n\nGive me a little more detail. Is this about business, English, money, coding, or writing? I will help you step by step.'}
-function send(img){const text=input.value.trim();if(!text&&!img)return;add(text||'I sent an image','user',img);current.push({text:text||'Image',type:'user'});input.value='';const wait=add('SkyNovex is thinking...','bot');setTimeout(()=>{const ans=img?'I received your image 🖼 Tell me what you want me to do with it: explain it, write a caption, or help you sell the product.':brain(text);wait.querySelector('span').textContent=ans;current.push({text:ans,type:'bot'});chat.scrollTop=chat.scrollHeight},650)}
+function newChat(){save();current=[];memory=[];chat.innerHTML='';welcome();toggleSide()}
+function welcome(){add('Hello Founder 👋 I am SkyNovex AI v3.0, now with a real AI brain.\n\nAsk me hard questions, business, English, coding, or say: Draw a lion in the sky.','bot')}
+async function realAI(text){
+ const system='You are SkyNovex AI, a powerful, friendly AI assistant created by Founder. The company is SkyNovex. NOVEXIA is the social app by SkyNovex. Answer in simple, clear English unless the user uses another language. Be helpful, step by step, and call the user Founder sometimes. Current mode: '+mode+'. Conversation so far: '+memory.slice(-6).join(' | ');
+ const url='https://text.pollinations.ai/'+encodeURIComponent(system+'\n\nUser: '+text)+'?model=openai';
+ const r=await fetch(url);
+ if(!r.ok)throw new Error('AI busy');
+ return await r.text();
+}
+async function send(img){
+ const text=input.value.trim();if(!text&&!img)return;
+ add(text||'I sent an image','user',img);current.push({text:text||'Image',type:'user'});memory.push('User: '+text);input.value='';
+ const wait=add('SkyNovex is thinking... 🧠','bot');
+ try{
+  let ans, picture=null;
+  if(img){ans='I received your image 🖼 Tell me what you want: explain it, write a caption, or help you sell the product.'}
+  else if(/^(draw|create image|generate image|make image)/i.test(text)){
+   const prompt=text.replace(/^(draw|create image|generate image|make image)( of)?/i,'').trim()||'futuristic sky city';
+   picture='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=1024&seed='+Date.now();
+   ans='Here is your image, Founder 🎨\n'+prompt;
+   const i=document.createElement('img');i.src=picture;wait.prepend(i);
+  }else{ans=await realAI(text)}
+  wait.querySelector('span').textContent=ans;
+  current.push({text:ans,type:'bot'});memory.push('SkyNovex: '+ans);
+ }catch(e){
+  wait.querySelector('span').textContent='Founder, my AI brain is busy or your network is weak. Wait small and try again.';
+ }
+ chat.scrollTop=chat.scrollHeight;
+}
 function quick(text){input.value=text;send()}
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 document.getElementById('imgIn').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>send(r.result);r.readAsDataURL(file)});
