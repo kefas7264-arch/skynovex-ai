@@ -93,7 +93,7 @@ async function send(img){
   if(img){ans='I received your image 🖼 Tell me what you want: explain it, write a caption, or help you sell the product.'}
   else if(/^(draw|create image|generate image|make image)/i.test(text)){
    const prompt=text.replace(/^(draw|create image|generate image|make image)( of)?/i,'').trim()||'futuristic sky city';
-   picture='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=1024&seed='+Date.now();
+   picture='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=1024&model=flux&nologo=true' );
    ans='Here is your image, Founder 🎨\n'+prompt;
    const i=document.createElement('img');i.src=picture;wait.prepend(i);
   }else{ans=await realAI(text)}
