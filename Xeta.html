@@ -2,108 +2,115 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>XETA 3D</title>
+<title>XETA 3D Animation</title>
 <style>
-body{margin:0;overflow:hidden;background:#000;color:#fff;font-family:Arial;text-align:center}
-#info{position:fixed;top:8px;left:0;right:0;z-index:2;font-weight:bold;color:#00cfff;text-shadow:2px 2px #000}
+body{margin:0;overflow:hidden;background:#87b7ff;font-family:Arial;text-align:center}
+#info{position:fixed;top:8px;left:0;right:0;z-index:2;font-weight:bold;color:#fff;text-shadow:2px 2px #000}
 #msg{position:fixed;top:36px;left:0;right:0;z-index:2;color:#ffe600;font-weight:bold;text-shadow:2px 2px #000}
 .controls{position:fixed;bottom:12px;left:0;right:0;z-index:2}
-button{font-size:18px;padding:15px 16px;margin:4px;border:0;border-radius:50%;background:rgba(0,207,255,.85);font-weight:bold}
+button{font-size:17px;padding:15px;margin:4px;border:0;border-radius:50%;background:rgba(0,207,255,.9);font-weight:bold}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 </head>
 <body>
-<div id="info">XETA 3D | Health: 100 | Score: 0 | Power: None</div>
-<div id="msg">Run, punch shadows, defeat 5 to copy VOLT</div>
+<div id="info">Loading XETA animation... wait small</div>
+<div id="msg">Real animated cartoon character loading</div>
 <div class="controls">
-<button id="left">◀</button><button id="fwd">▲</button><button id="right">▶</button>
+<button id="left">◀</button><button id="fwd">▲ RUN</button><button id="right">▶</button>
 <button id="jump">JUMP</button><button id="punch">PUNCH</button><button id="blast">BLAST</button>
 </div>
 <script>
-let scene=new THREE.Scene(); scene.background=new THREE.Color(0x87b7ff); scene.fog=new THREE.Fog(0x87b7ff,30,90);
+let scene=new THREE.Scene();scene.background=new THREE.Color(0x87b7ff);scene.fog=new THREE.Fog(0x87b7ff,35,95);
 let camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,200);
-let renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight); document.body.appendChild(renderer.domElement);
-scene.add(new THREE.AmbientLight(0xffffff,.8));
-let sun=new THREE.DirectionalLight(0xffffff,.8); sun.position.set(10,20,10); scene.add(sun);
+let renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x334466,1.1));
+let sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(10,20,10);scene.add(sun);
+let ground=new THREE.Mesh(new THREE.PlaneGeometry(140,300),new THREE.MeshLambertMaterial({color:0x3a3a55}));
+ground.rotation.x=-Math.PI/2;ground.position.z=-60;scene.add(ground);
+let road=new THREE.Mesh(new THREE.PlaneGeometry(14,300),new THREE.MeshLambertMaterial({color:0x222233}));
+road.rotation.x=-Math.PI/2;road.position.set(0,.02,-60);scene.add(road);
+for(let i=0;i<60;i++){
+  let h=6+Math.random()*20;
+  let b=new THREE.Mesh(new THREE.BoxGeometry(5,h,5),new THREE.MeshLambertMaterial({color:[0x5577aa,0xaa7755,0x446688,0x8877aa][i%4]}));
+  b.position.set((i%2?1:-1)*(11+Math.random()*14),h/2,-i*5+30);scene.add(b);
+}
+let loader=new THREE.GLTFLoader();
+let modelURL="https://threejs.org/examples/models/gltf/RobotExpressive/RobotExpressive.glb";
+let xeta=null,xetaMixer=null,xetaActions={},currentAction=null;
+let enemies=[],score=0,hp=100,energy=50,power="None",vy=0,keys={},clock=new THREE.Clock();
 
-let ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshLambertMaterial({color:0x333344}));
-ground.rotation.x=-Math.PI/2; scene.add(ground);
-for(let i=0;i<50;i++){
-  let h=5+Math.random()*18;
-  let b=new THREE.Mesh(new THREE.BoxGeometry(4,h,4),new THREE.MeshLambertMaterial({color:[0x445588,0x665544,0x334466][i%3]}));
-  let side=i%2?1:-1; b.position.set(side*(10+Math.random()*18),h/2,-i*4+40); scene.add(b);
+function setAction(name){
+  if(!xetaActions[name]||currentAction==name)return;
+  if(xetaActions[currentAction])xetaActions[currentAction].fadeOut(.2);
+  xetaActions[name].reset().fadeIn(.2).play();currentAction=name;
 }
-function makeHero(suit,skin){
-  let g=new THREE.Group();
-  let mat=new THREE.MeshLambertMaterial({color:suit});
-  let body=new THREE.Mesh(new THREE.BoxGeometry(.8,1.1,.45),mat); body.position.y=1.45; g.add(body);
-  let head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,20),new THREE.MeshLambertMaterial({color:skin})); head.position.y=2.35; g.add(head);
-  let mask=new THREE.Mesh(new THREE.SphereGeometry(.36,20,12,0,Math.PI*2,0,1.7),mat); mask.position.y=2.38; g.add(mask);
-  function limb(x,y,len){
-    let pivot=new THREE.Group(); pivot.position.set(x,y,0);
-    let m=new THREE.Mesh(new THREE.BoxGeometry(.24,len,.24),mat); m.position.y=-len/2; pivot.add(m); g.add(pivot); return pivot;
-  }
-  g.userData={armL:limb(-.55,1.9,.95),armR:limb(.55,1.9,.95),legL:limb(-.25,.95,1),legR:limb(.25,.95,1)};
-  scene.add(g); return g;
+function tint(obj,color){
+  obj.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color.set(color)}});
 }
-let xeta=makeHero(0x0066ff,0x8d5524);
-let enemies=[],score=0,hp=100,energy=50,power="None",vy=0,keys={},t=0;
+loader.load(modelURL,gltf=>{
+  xeta=gltf.scene;xeta.scale.set(.55,.55,.55);xeta.rotation.y=Math.PI;tint(xeta,0x2288ff);scene.add(xeta);
+  xetaMixer=new THREE.AnimationMixer(xeta);
+  gltf.animations.forEach(a=>xetaActions[a.name]=xetaMixer.clipAction(a));
+  setAction("Idle");
+  document.getElementById("msg").innerText="XETA loaded. Press RUN, punch shadows, defeat 5 to copy VOLT";
+  spawn();spawn();
+});
 function spawn(){
-  let boss=score>=10;
-  let e=makeHero(boss?0x440044:0x111111,0x222222);
-  e.position.set((Math.random()*10-5),0,xeta.position.z-22);
-  if(boss)e.scale.set(1.5,1.5,1.5);
-  e.userData.hp=boss?120:40; e.userData.boss=boss; enemies.push(e);
+  loader.load(modelURL,gltf=>{
+    let e=gltf.scene;let boss=score>=10;
+    e.scale.set(boss?.85:.55,boss?.85:.55,boss?.85:.55);
+    e.position.set(Math.random()*8-4,0,(xeta?xeta.position.z:0)-24);
+    tint(e,boss?0x772277:0x222222);scene.add(e);
+    let mixer=new THREE.AnimationMixer(e);let actions={};
+    gltf.animations.forEach(a=>actions[a.name]=mixer.clipAction(a));
+    if(actions.Running)actions.Running.play();
+    enemies.push({obj:e,mixer:mixer,hp:boss?120:40,boss:boss});
+  });
 }
-spawn(); setInterval(()=>{if(enemies.length<3)spawn()},2500);
-
+setInterval(()=>{if(xeta&&enemies.length<3)spawn()},3500);
 function hold(id,k){let b=document.getElementById(id);b.ontouchstart=b.onmousedown=e=>{e.preventDefault();keys[k]=1};b.ontouchend=b.onmouseup=()=>keys[k]=0}
 hold("left","l");hold("right","r");hold("fwd","f");
-let punching=0;
-document.getElementById("jump").onclick=()=>{if(xeta.position.y==0)vy=.32};
+document.getElementById("jump").onclick=()=>{if(xeta&&xeta.position.y==0){vy=.3;setAction("Jump");setTimeout(()=>setAction(keys.f?"Running":"Idle"),700)}};
 document.getElementById("punch").onclick=()=>{
-  punching=12;
-  enemies.forEach(e=>{if(e.position.distanceTo(xeta.position)<2.2)e.userData.hp-=20});
+  setAction("Punch");setTimeout(()=>setAction(keys.f?"Running":"Idle"),600);
+  enemies.forEach(e=>{if(e.obj.position.distanceTo(xeta.position)<2.6)e.hp-=20});
 };
 document.getElementById("blast").onclick=()=>{
-  if(energy<20)return; energy-=20;
+  if(!xeta||energy<20)return;energy-=20;setAction("Wave");setTimeout(()=>setAction("Idle"),600);
   let bolt=new THREE.Mesh(new THREE.SphereGeometry(.35,16,16),new THREE.MeshBasicMaterial({color:power=="VOLT"?0xffe600:0x00cfff}));
-  bolt.position.copy(xeta.position); bolt.position.y=1.6; bolt.position.z-=1; scene.add(bolt);
-  let iv=setInterval(()=>{bolt.position.z-=.8;
-    enemies.forEach(e=>{if(bolt.position.distanceTo(e.position.clone().setY(1.4))<1.4){e.userData.hp-=power=="VOLT"?50:30;scene.remove(bolt);clearInterval(iv)}});
-    if(bolt.position.z<xeta.position.z-35){scene.remove(bolt);clearInterval(iv)}
+  bolt.position.copy(xeta.position);bolt.position.y=1.7;bolt.position.z-=1;scene.add(bolt);
+  let iv=setInterval(()=>{bolt.position.z-=.9;
+    enemies.forEach(e=>{if(bolt.position.distanceTo(e.obj.position.clone().setY(1.5))<1.6){e.hp-=power=="VOLT"?50:30;scene.remove(bolt);clearInterval(iv)}});
+    if(bolt.position.z<xeta.position.z-38){scene.remove(bolt);clearInterval(iv)}
   },30);
 };
 function animate(){
-  requestAnimationFrame(animate); t+=.18;
-  let moving=false;
-  if(keys.f){xeta.position.z-=.22;moving=true}
-  if(keys.l){xeta.position.x-=.18;xeta.rotation.y=.5;moving=true}
-  if(keys.r){xeta.position.x+=.18;xeta.rotation.y=-.5;moving=true}
-  if(!keys.l&&!keys.r)xeta.rotation.y=0;
-  vy-=.018; xeta.position.y+=vy; if(xeta.position.y<0){xeta.position.y=0;vy=0}
-  let u=xeta.userData, swing=moving?Math.sin(t)*.9:Math.sin(t*.4)*.08;
-  u.armL.rotation.x=swing; u.legR.rotation.x=swing; u.legL.rotation.x=-swing;
-  u.armR.rotation.x=punching>0?-1.6:-swing; if(punching>0)punching--;
-
+  requestAnimationFrame(animate);let dt=clock.getDelta();
+  if(xetaMixer)xetaMixer.update(dt);
+  if(xeta){
+    let moving=false;
+    if(keys.f){xeta.position.z-=.24;moving=true}
+    if(keys.l){xeta.position.x-=.18;moving=true}
+    if(keys.r){xeta.position.x+=.18;moving=true}
+    xeta.position.x=Math.max(-6,Math.min(6,xeta.position.x));
+    vy-=.018;xeta.position.y+=vy;if(xeta.position.y<0){xeta.position.y=0;vy=0}
+    if(xeta.position.y==0&&currentAction!="Punch")setAction(moving?"Running":"Idle");
+    camera.position.set(xeta.position.x*.7,4.6,xeta.position.z+8.5);
+    camera.lookAt(xeta.position.x,1.7,xeta.position.z-6);
+  }
   enemies=enemies.filter(e=>{
-    e.lookAt(xeta.position.x,0,xeta.position.z);
-    let d=e.position.distanceTo(xeta.position);
-    if(d>1.6){e.position.x+=(xeta.position.x-e.position.x)/d*.07;e.position.z+=(xeta.position.z-e.position.z)/d*.07}
+    e.mixer.update(dt);e.obj.lookAt(xeta.position.x,0,xeta.position.z);
+    let d=e.obj.position.distanceTo(xeta.position);
+    if(d>1.9){e.obj.position.x+=(xeta.position.x-e.obj.position.x)/d*.08;e.obj.position.z+=(xeta.position.z-e.obj.position.z)/d*.08}
     else if(Math.random()<.015)hp-=4;
-    let eu=e.userData, s=Math.sin(t+ e.position.x)*.8;
-    eu.armL.rotation.x=s;eu.armR.rotation.x=-s;eu.legL.rotation.x=-s;eu.legR.rotation.x=s;
-    if(e.userData.hp<=0){
-      scene.remove(e);score++;energy=Math.min(100,energy+15);
+    if(e.hp<=0){scene.remove(e.obj);score++;energy=Math.min(100,energy+15);
       if(score==5){power="VOLT";document.getElementById("msg").innerText="POWER COPIED: VOLT LIGHTNING"}
-      if(e.userData.boss)document.getElementById("msg").innerText="SHADOW KING DEFEATED. Oblivion is watching you...";
+      if(e.boss)document.getElementById("msg").innerText="SHADOW KING DEFEATED. Oblivion is watching you...";
       return false;
-    } return true;
+    }return true;
   });
-  if(hp<=0)document.getElementById("msg").innerText="XETA FELL. Refresh to play again.";
   document.getElementById("info").innerText=`XETA 3D | Health: ${hp} | Energy: ${energy} | Score: ${score} | Power: ${power}`;
-  camera.position.set(xeta.position.x*.7,5.2,xeta.position.z+9);
-  camera.lookAt(xeta.position.x,1.6,xeta.position.z-6);
   renderer.render(scene,camera);
 }
 animate();
